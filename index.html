@@ -1,0 +1,3026 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BIO-ECONOMICS LAB</title>
+<style>
+/* ============================================================
+   BIO-ECONOMICS LAB — Design system
+   Direction : identité "institution internationale" (registre
+   onusien) — bleu officiel, or protocolaire, blanc document,
+   typographie de rapport, mise en page sobre et hiérarchisée.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  /* --- Palette --- */
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --surface-raised: #FFFFFF;
+  --paper-line: #E7ECF1;
+
+  --ink: #14232F;
+  --ink-soft: #3B4B58;
+  --muted: #64758A;
+  --border: #DAE2EA;
+  --border-strong: #B9C7D3;
+
+  /* Bleu officiel ("UN blue") */
+  --primary: #1B4F91;
+  --primary-dark: #0C2D5E;
+  --primary-deep: #081D3E;
+  --primary-tint: #E8EFF8;
+  --accent: #418FDE;
+  --accent-tint: #EAF3FC;
+
+  /* Or protocolaire — réservé aux éléments officiels/validés */
+  --gold: #A9812E;
+  --gold-dark: #7C5E1F;
+  --gold-tint: #F7F0DE;
+
+  --warn: #9A6B12;
+  --warn-tint: #FBF1DD;
+  --danger: #A5301F;
+  --danger-tint: #FBEAE7;
+  --ok: #1B4F91;
+
+  --radius-sm: 2px;
+  --radius: 3px;
+  --shadow: 0 1px 2px rgba(12, 45, 94, 0.08), 0 1px 1px rgba(12, 45, 94, 0.05);
+
+  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 600; margin: 0 0 0.4em; color: var(--primary-deep); }
+h1 { font-size: 1.85rem; letter-spacing: -0.005em; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.04rem; }
+p { margin: 0 0 0.8em; color: var(--ink-soft); }
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button { font-family: inherit; }
+
+/* ---------- Masthead (bandeau officiel) ---------- */
+.demo-banner {
+  background: var(--primary-deep);
+  color: #EFE3BE;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 7px 28px;
+  text-align: center;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--gold);
+}
+
+/* ---------- Shell layout ---------- */
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: var(--primary-deep);
+  background-image: linear-gradient(180deg, var(--primary-deep) 0%, #0A2A54 100%);
+  color: #DCE7F5;
+  padding: 22px 0 16px;
+  display: flex;
+  flex-direction: column;
+  border-right: 3px solid var(--gold);
+}
+.brand {
+  padding: 0 20px 18px;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.seal {
+  width: 38px; height: 38px; flex-shrink: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #163a6c 0%, #0C2D5E 70%);
+}
+.seal svg { width: 20px; height: 20px; }
+.brand-text { min-width: 0; }
+.brand-mark { font-family: var(--font-display); font-size: 1.08rem; font-weight: 700; color: #fff; line-height: 1.2; letter-spacing: 0.01em; }
+.brand-sub { font-size: 0.68rem; color: #9FB9D9; margin-top: 3px; line-height: 1.3; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.nav-group { padding: 0 10px; margin-bottom: 4px; }
+.nav-label { font-size: 0.66rem; color: #7C9BC3; padding: 10px 10px 4px; letter-spacing: 0.06em; text-transform: uppercase; }
+.nav-link {
+  display: flex; align-items: center; gap: 9px;
+  padding: 8px 10px; border-radius: var(--radius-sm);
+  color: #C9DAF0; font-size: 0.88rem; font-weight: 500;
+  cursor: pointer; border: none; background: none; width: 100%; text-align: left;
+  border-left: 3px solid transparent;
+}
+.nav-link:hover { background: rgba(255,255,255,0.07); color: #fff; text-decoration: none; }
+.nav-link.active { background: rgba(65,143,222,0.18); color: #fff; border-left-color: var(--gold); font-weight: 600; }
+.nav-link .dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: 0.55; }
+
+.sidebar-foot { margin-top: auto; padding: 14px 20px 4px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.7rem; color: #7C9BC3; }
+.sidebar-foot a { color: #C9DAF0; }
+
+.main { flex: 1; min-width: 0; }
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 15px 30px; background: var(--surface); border-bottom: 3px solid var(--primary);
+  box-shadow: 0 1px 0 var(--border);
+  position: sticky; top: 0; z-index: 5;
+}
+.topbar-title { font-family: var(--font-display); font-size: 1.08rem; font-weight: 600; color: var(--primary-deep); }
+.topbar-right { display: flex; align-items: center; gap: 14px; font-size: 0.85rem; color: var(--muted); }
+.role-pill { background: var(--primary-tint); color: var(--primary); padding: 4px 12px; border-radius: var(--radius-sm); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; border: 1px solid var(--border-strong); }
+
+.content { padding: 30px 32px 64px; max-width: 1180px; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* ---------- Cards / grid ---------- */
+.card { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--primary-tint); border-radius: var(--radius); padding: 20px 22px; }
+.grid { display: grid; gap: 16px; }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 980px) { .grid-4, .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+.hero-card {
+  border: 1px solid var(--border-strong);
+  border-top: 4px solid var(--gold);
+  background: linear-gradient(160deg, var(--primary-tint) 0%, var(--surface) 58%);
+  border-radius: var(--radius);
+  padding: 32px 34px;
+  margin-bottom: 24px;
+  position: relative;
+}
+.hero-card .eyebrow { color: var(--primary); font-weight: 700; font-size: 0.74rem; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.07em; }
+.hero-card h1 { margin-bottom: 8px; }
+.hero-card p { max-width: 640px; }
+
+.stat-card { display: flex; flex-direction: column; gap: 4px; border-top-color: var(--gold); }
+.stat-num { font-family: var(--font-display); font-size: 1.85rem; font-weight: 700; color: var(--primary-deep); }
+.stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+
+.nav-card {
+  display: block; text-align: left; border: 1px solid var(--border); background: var(--surface);
+  border-top: 3px solid var(--primary); border-radius: var(--radius); padding: 19px; cursor: pointer;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.nav-card:hover { border-color: var(--primary); box-shadow: var(--shadow); text-decoration: none; }
+.nav-card h3 { color: var(--primary-deep); margin-bottom: 6px; letter-spacing: 0.01em; }
+.nav-card p { margin: 0; font-size: 0.87rem; }
+
+/* ---------- Tables ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+thead th {
+  text-align: left; font-weight: 700; color: var(--primary-deep); font-size: 0.72rem;
+  padding: 10px 12px; border-bottom: 2px solid var(--primary); background: var(--primary-tint);
+  white-space: nowrap; text-transform: uppercase; letter-spacing: 0.03em;
+}
+tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border); color: var(--ink-soft); vertical-align: top; }
+tbody tr:hover { background: #F7FAFD; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.table-wrap table { border: none; }
+.table-wrap .table-wrap { border: none; }
+
+/* ---------- Badges / status ---------- */
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: var(--radius-sm); white-space: nowrap; text-transform: uppercase; letter-spacing: 0.03em; border: 1px solid transparent; }
+.badge-PUBLIEE, .badge-VALIDEE { background: var(--primary-tint); color: var(--primary); border-color: var(--border-strong); }
+.badge-A_VALIDER, .badge-A_VERIFIER { background: var(--gold-tint); color: var(--gold-dark); border-color: #E7D8A8; }
+.badge-BROUILLON { background: #EDF0F3; color: var(--muted); border-color: var(--border); }
+.badge-ARCHIVEE { background: #EDF0F3; color: var(--muted); border-color: var(--border); }
+.badge-demo { background: var(--danger-tint); color: var(--danger); border-color: #EBC3BC; }
+.badge-phase { background: var(--primary-deep); color: #DCE7F5; }
+
+/* ---------- Forms ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--primary-deep); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.02em; }
+.field select, .field input, .field textarea {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 0.87rem; background: var(--surface); color: var(--ink);
+}
+.field select:focus, .field input:focus, .field textarea:focus { border-color: var(--primary); }
+.field-hint { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
+.inline-fields { display: flex; gap: 12px; }
+.inline-fields > .field { flex: 1; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink); font-size: 0.83rem;
+  font-weight: 700; cursor: pointer; letter-spacing: 0.01em;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-deep); border-color: var(--primary-deep); color: #fff; }
+.btn-ghost { border-color: transparent; background: none; }
+.btn-danger { color: var(--danger); border-color: var(--danger-tint); }
+.btn-danger:hover { background: var(--danger-tint); border-color: var(--danger); }
+.btn-sm { padding: 5px 11px; font-size: 0.76rem; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+.search-bar { display: flex; gap: 10px; margin-bottom: 18px; }
+.search-bar input { flex: 1; padding: 11px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: 0.92rem; }
+.search-bar input:focus { border-color: var(--primary); }
+
+/* ---------- Misc ---------- */
+.section-title { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.muted { color: var(--muted); }
+.mono { font-family: var(--font-mono); }
+.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+.tag-source { font-size: 0.78rem; color: var(--muted); background: var(--primary-tint); padding: 2px 9px; border-radius: var(--radius-sm); }
+.empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
+.alert-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.85rem; }
+.alert-row:last-child { border-bottom: none; }
+.alert-type { color: var(--gold-dark); font-weight: 700; white-space: nowrap; }
+
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(8, 29, 62, 0.55); display: flex; align-items: center; justify-content: center;
+  z-index: 50; padding: 20px;
+}
+.modal { background: var(--surface); border-radius: var(--radius); border-top: 4px solid var(--gold); padding: 26px; max-width: 560px; width: 100%; max-height: 86vh; overflow-y: auto; box-shadow: 0 16px 40px rgba(8,29,62,0.28); }
+.modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.modal-head h3 { margin: 0; }
+.modal-close { background: none; border: none; font-size: 1.3rem; color: var(--muted); cursor: pointer; line-height: 1; }
+
+.qscore-bar { height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; width: 90px; display: inline-block; vertical-align: middle; }
+.qscore-fill { height: 100%; background: var(--gold); }
+
+.detail-grid { display: grid; grid-template-columns: 180px 1fr; row-gap: 9px; font-size: 0.88rem; }
+.detail-grid dt { color: var(--muted); font-weight: 600; text-transform: uppercase; font-size: 0.74rem; letter-spacing: 0.02em; padding-top: 2px; }
+.detail-grid dd { margin: 0; color: var(--ink); }
+
+@media (max-width: 860px) {
+  .shell { flex-direction: column; }
+  .sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 10px; align-items: center; border-right: none; border-bottom: 3px solid var(--gold); }
+  .brand, .sidebar-foot, .nav-label { display: none; }
+  .nav-group { display: flex; padding: 0; gap: 4px; }
+  .content { padding: 18px; }
+  .detail-grid { grid-template-columns: 140px 1fr; }
+}
+
+
+/* --- Sélecteur d'espace (onglets Utilisateur / Administration) --- */
+.space-tabs { display: flex; gap: 4px; padding: 0 10px 10px; }
+.space-tab {
+  flex: 1; padding: 7px 6px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.18);
+  background: transparent; color: #B7CBE6; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.03em;
+  text-transform: uppercase; cursor: pointer;
+}
+.space-tab.active { background: var(--gold); border-color: var(--gold); color: #221A05; }
+
+/* ---------- Fiche de coût ---------- */
+.cs-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; margin-top: 14px; }
+.cs-main > .card, .cs-main > div > .card { margin-bottom: 16px; }
+.cs-aside { position: sticky; top: 78px; max-height: calc(100vh - 92px); overflow-y: auto; }
+@media (max-width: 1100px) { .cs-layout { grid-template-columns: 1fr; } .cs-aside { position: static; } }
+.cs-sec { margin: 22px 0 10px; color: var(--primary-deep); font-family: var(--font-serif, "Source Serif 4", serif); border-bottom: 2px solid var(--gold); padding-bottom: 4px; }
+.cs-rub { margin-bottom: 16px; border-top-width: 4px; }
+.cs-rub.direct { border-top-color: var(--primary); }
+.cs-rub.indirect { border-top-color: var(--gold); }
+.cs-rub.is-force { background: linear-gradient(180deg, var(--gold-tint) 0, var(--surface) 90px); }
+.cs-rub-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
+.cs-rub-h h3 { margin: 2px 0 0; }
+.cs-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+.cs-rub-res { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.cs-final { font-weight: 700; color: var(--primary-deep); font-variant-numeric: tabular-nums; }
+.cs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 14px; }
+.cs-unit { font-weight: 400; text-transform: none; color: var(--muted); letter-spacing: 0; }
+.cs-help summary, .cs-guide summary { cursor: pointer; color: var(--primary); font-weight: 600; font-size: 0.84rem; }
+.cs-help { margin: 4px 0 12px; font-size: 0.85rem; }
+.cs-guide { margin-top: 12px; }
+.cs-guide summary { font-size: 0.95rem; }
+.cs-lines { margin: 8px 0 12px; }
+.cs-lines-h { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; color: var(--primary-deep); margin-bottom: 6px; }
+.cs-line { position: relative; display: grid; gap: 0 12px; padding: 10px 40px 4px 12px; margin-bottom: 8px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #FBFCFD; }
+.cs-l-lignes { grid-template-columns: 2fr 1fr 1fr; }
+.cs-l-temps { grid-template-columns: 2fr 1.4fr 1fr; }
+.cs-l-alloc { grid-template-columns: 2fr 1.2fr 1fr 1fr 1.4fr; }
+.cs-l-equips { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 800px) { .cs-line { grid-template-columns: 1fr 1fr !important; } }
+.cs-lineout { grid-column: 1 / -1; font-size: 0.8rem; color: var(--primary); font-variant-numeric: tabular-nums; padding-bottom: 8px; }
+.cs-del { position: absolute; top: 6px; right: 6px; font-size: 1.1rem; line-height: 1; color: var(--danger); }
+.cs-empty { font-size: 0.82rem; margin: 4px 0; }
+.cs-override { display: grid; grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 14px; align-items: end; margin-top: 10px; padding: 12px; background: var(--primary-tint); border-radius: var(--radius-sm); border: 1px dashed var(--border-strong); }
+@media (max-width: 900px) { .cs-override { grid-template-columns: 1fr 1fr; } }
+.cs-ov-calc { display: flex; flex-direction: column; margin-bottom: 14px; font-size: 0.82rem; }
+.cs-ov-calc strong { font-size: 1.05rem; color: var(--primary-deep); }
+.cs-na { grid-column: 1 / -1; font-size: 0.82rem; color: var(--ink-soft); display: flex; gap: 6px; align-items: center; }
+.cs-na input { width: auto; }
+.cs-covers { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; margin: 4px 0 8px; font-size: 0.84rem; }
+.cs-covers .cs-na { grid-column: auto; }
+#cs-rub-forfaitConso { background: linear-gradient(180deg, var(--gold-tint) 0, var(--surface) 70px); }
+.hyp { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 3px; background: var(--gold-tint); color: var(--gold-dark); border: 1px solid #E7D8A8; font-size: 0.64rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+.badge-etat-calcule { background: var(--primary-tint); color: var(--primary); border-color: var(--border-strong); }
+.badge-etat-force { background: var(--gold-tint); color: var(--gold-dark); border-color: #E7D8A8; }
+.badge-etat-na, .badge-etat-vide { background: #EDF0F3; color: var(--muted); border-color: var(--border); }
+.badge-etat-bloque { background: #F8E6E2; color: var(--danger); border-color: #E7B9B0; }
+.cs-total { font-size: 1.7rem; color: var(--primary-deep); margin-bottom: 8px; }
+.cs-bars { margin: 12px 0; }
+.cs-bar-row { display: grid; grid-template-columns: 1fr 70px 52px; gap: 8px; align-items: center; font-size: 0.74rem; color: var(--ink-soft); padding: 2px 0; text-decoration: none; }
+.cs-bar-row:hover { color: var(--primary); text-decoration: none; }
+.cs-bar { height: 6px; background: #EDF0F3; border-radius: 3px; overflow: hidden; display: block; }
+.cs-bar i { display: block; height: 100%; }
+.cs-bar.direct i { background: var(--primary); }
+.cs-bar.indirect i { background: var(--gold); }
+.cs-bar-v { text-align: right; font-variant-numeric: tabular-nums; }
+.cs-tarif { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; background: var(--bg); border-radius: var(--radius-sm); font-size: 0.82rem; margin-bottom: 10px; }
+.cs-warns { margin: 8px 0; padding-left: 18px; font-size: 0.78rem; color: var(--gold-dark); }
+.cs-warns li.bloquant { color: var(--danger); font-weight: 600; }
+.cs-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.cs-actions .btn-primary { flex: 1 1 100%; }
+.cs-t { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.cs-t th, .cs-t td { padding: 5px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+.cs-t tr.cs-base td { background: var(--primary-tint); }
+.cs-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-tab { padding: 7px 14px; border: 1px solid var(--border-strong); background: var(--surface); border-radius: var(--radius-sm); font: inherit; font-size: 0.84rem; cursor: pointer; color: var(--ink-soft); }
+.cs-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+.cs-tab-add { border-style: dashed; color: var(--primary); }
+.cs-vars { margin-top: 14px; border-top-color: var(--gold); }
+.cs-multi { margin-bottom: 14px; border-top-color: var(--gold); background: var(--gold-tint); }
+.demo-note { font-size: 0.8rem; color: var(--gold-dark); background: var(--gold-tint); border: 1px solid #E7D8A8; padding: 8px 12px; border-radius: var(--radius-sm); }
+.file-status { font-size: 0.76rem; }
+.fs-dirty { color: var(--gold-dark); font-weight: 600; }
+.fs-ok { color: var(--primary); }
+</style>
+</head>
+<body>
+
+<div class="demo-banner">DEMO — DONNÉES DE DÉMONSTRATION — NOT FOR CLINICAL OR ECONOMIC DECISION</div>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="12" r="9.2" stroke="#C9A227" stroke-width="1.1"/>
+          <path d="M12 5.2v13.6M6.4 8.6h11.2M6.4 15.4h11.2" stroke="#C9A227" stroke-width="0.9" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="2.1" fill="#C9A227"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-mark">BIO‑ECONOMICS LAB</div>
+        <div class="brand-sub">Pharmacoeconomic Support Platform</div>
+      </div>
+    </div>
+
+    <div class="space-tabs">
+      <button class="space-tab active" id="tab-user">Espace utilisateur</button>
+      <button class="space-tab" id="tab-admin">Administration</button>
+    </div>
+
+    <nav class="nav-group" id="nav-user">
+      <button class="nav-link active" data-view="dashboard"><span class="dot"></span>Accueil</button>
+      <button class="nav-link" data-view="exams"><span class="dot"></span>Examens</button>
+      <button class="nav-link" data-view="pathologies"><span class="dot"></span>Pathologies</button>
+      <button class="nav-link" data-view="calculator"><span class="dot"></span>Calculateur</button>
+      <button class="nav-link" data-view="comparator"><span class="dot"></span>Comparateur</button>
+      <button class="nav-link" data-view="sources"><span class="dot"></span>Sources</button>
+    </nav>
+    <nav class="nav-group" id="nav-admin" style="display:none;">
+      <button class="nav-link active" data-view="admin-dashboard"><span class="dot"></span>Dashboard</button>
+      <button class="nav-link" data-view="admin-exams"><span class="dot"></span>Examens</button>
+      <button class="nav-link" data-view="admin-pathologies"><span class="dot"></span>Pathologies</button>
+      <button class="nav-link" data-view="admin-costs"><span class="dot"></span>Coûts &amp; tarifs</button>
+      <button class="nav-link" data-view="admin-sources"><span class="dot"></span>Sources</button>
+      <button class="nav-link" data-view="admin-validation"><span class="dot"></span>Validation</button>
+      <button class="nav-link" data-view="admin-import"><span class="dot"></span>Import / Export</button>
+      <button class="nav-link" data-view="admin-audit"><span class="dot"></span>Audit</button>
+      <button class="nav-link" data-view="admin-users"><span class="dot"></span>Utilisateurs</button>
+      <button class="nav-link" data-view="admin-versions"><span class="dot"></span>Versions</button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div id="version-tag">v1.0.0-DEMO</div>
+      <div>Fichier unique — prototype MVP</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-title" id="topbar-title">Accueil</div>
+      <div class="topbar-right">
+        <span class="js-file-status file-status"></span>
+        <button class="btn btn-sm js-save-file" title="Télécharger toutes les données dans un fichier .json">Enregistrer</button>
+        <button class="btn btn-sm js-open-file" title="Ouvrir un fichier .json enregistré">Ouvrir</button>
+        <input type="file" id="open-db-file" accept=".json,application/json" hidden>
+        <label class="muted" style="font-size:0.8rem;">Rôle (session démo) :
+          <select id="role-select" style="margin-left:6px;padding:4px 8px;border-radius:2px;border:1px solid var(--border-strong);">
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD / HOME -->
+      <section class="view active" id="view-dashboard">
+        <div class="hero-card">
+          <div class="eyebrow">Base médico-économique biologique — versionnée, sourcée, validée</div>
+          <h1>BIO‑ECONOMICS LAB</h1>
+          <p>Explorez les examens biologiques, leurs coûts et tarifs, les parcours diagnostiques et de surveillance des pathologies, et construisez des scénarios pour vos études pharmaco-économiques.</p>
+        </div>
+        <div class="grid grid-4" id="home-cards"></div>
+      </section>
+
+      <!-- EXAMS -->
+      <section class="view" id="view-exams">
+        <div class="search-bar">
+          <input type="text" id="exam-search" placeholder="Rechercher un examen (nom, code, discipline)…">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Code</th><th>Examen</th><th>Discipline</th><th>Coût complet</th><th>Tarif en vigueur</th><th>Statut</th>
+            </tr></thead>
+            <tbody id="exams-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- EXAM DETAIL -->
+      <section class="view" id="view-exam-detail">
+        <button class="btn btn-ghost btn-sm" data-view="exams">← Retour aux examens</button>
+        <div id="exam-detail-content"></div>
+      </section>
+
+      <!-- PATHOLOGIES -->
+      <section class="view" id="view-pathologies">
+        <div class="grid grid-3" id="pathologies-grid"></div>
+      </section>
+
+      <!-- PATHOLOGY DETAIL -->
+      <section class="view" id="view-pathology-detail">
+        <button class="btn btn-ghost btn-sm" data-view="pathologies">← Retour aux pathologies</button>
+        <div id="pathology-detail-content"></div>
+      </section>
+
+      <!-- CALCULATOR -->
+      <section class="view" id="view-calculator">
+        <h2>Calculateur pharmaco-économique</h2>
+        <p class="muted">Sélectionnez une pathologie, un horizon temporel et une population pour estimer le coût biologique.</p>
+        <div class="grid grid-2">
+          <div class="card">
+            <div class="field">
+              <label>Pathologie</label>
+              <select id="calc-pathologie"></select>
+            </div>
+            <div class="field">
+              <label>Phases incluses</label>
+              <div id="calc-phases"></div>
+            </div>
+            <div class="inline-fields">
+              <div class="field">
+                <label>Perspective</label>
+                <select id="calc-perspective">
+                  <option value="patient">Patient</option>
+                  <option value="etablissement">Établissement</option>
+                  <option value="systeme">Système de santé</option>
+                  <option value="autre">Autre</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Horizon temporel</label>
+                <select id="calc-horizon">
+                  <option value="0.08">1 mois</option>
+                  <option value="0.5">6 mois</option>
+                  <option value="1" selected>1 an</option>
+                  <option value="3">3 ans</option>
+                  <option value="5">5 ans</option>
+                  <option value="custom">Personnalisé</option>
+                </select>
+              </div>
+            </div>
+            <div class="inline-fields">
+              <div class="field" id="calc-custom-wrap" style="display:none;">
+                <label>Durée personnalisée (années)</label>
+                <input type="number" id="calc-custom-duree" min="0.1" step="0.1" value="1">
+              </div>
+              <div class="field">
+                <label>Nombre de patients (cohorte)</label>
+                <input type="number" id="calc-patients" min="1" value="1">
+              </div>
+            </div>
+            <div class="btn-row"><button class="btn btn-primary" id="calc-run">Calculer le coût</button></div>
+          </div>
+          <div class="card" id="calc-result">
+            <div class="empty-state">Renseignez un scénario puis cliquez sur « Calculer le coût ».</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARATOR -->
+      <section class="view" id="view-comparator">
+        <h2>Comparateur de scénarios</h2>
+        <p class="muted">Les résultats sont présentés de façon descriptive : la plateforme ne qualifie pas automatiquement un scénario de « meilleur ».</p>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Stratégie A</h3>
+            <div class="field"><label>Pathologie</label><select id="comp-a-path"></select></div>
+            <div class="field"><label>Phases incluses</label><div id="comp-a-phases"></div></div>
+          </div>
+          <div class="card">
+            <h3>Stratégie B</h3>
+            <div class="field"><label>Pathologie</label><select id="comp-b-path"></select></div>
+            <div class="field"><label>Phases incluses</label><div id="comp-b-phases"></div></div>
+          </div>
+        </div>
+        <div class="inline-fields" style="max-width:420px;margin-top:14px;">
+          <div class="field"><label>Durée (années)</label><input type="number" id="comp-duree" value="5" min="0.1" step="0.5"></div>
+          <div class="field"><label>Nombre de patients</label><input type="number" id="comp-patients" value="100" min="1"></div>
+        </div>
+        <div class="btn-row"><button class="btn btn-primary" id="comp-run">Comparer</button></div>
+        <div id="comp-result" style="margin-top:18px;"></div>
+      </section>
+
+      <!-- SOURCES -->
+      <section class="view" id="view-sources">
+        <h2>Sources</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Titre</th><th>Type</th><th>Organisme</th><th>Année</th><th>Statut</th></tr></thead>
+            <tbody id="sources-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <!-- DASHBOARD -->
+      <section class="view" id="view-admin-dashboard">
+        <div class="grid grid-4" id="admin-stats"></div>
+        <div class="grid grid-2" style="margin-top:18px;">
+          <div class="card">
+            <div class="section-title"><h3>Alertes administratives</h3></div>
+            <div id="admin-alerts"></div>
+          </div>
+          <div class="card">
+            <div class="section-title"><h3>Dernières modifications</h3></div>
+            <div id="admin-recent"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXAMS CRUD -->
+      <section class="view" id="view-admin-exams">
+        <div class="section-title">
+          <h2>Examens</h2>
+          <button class="btn btn-primary" id="btn-add-exam">+ Ajouter un examen</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>Nom</th><th>Discipline</th><th>Coût complet</th><th>Statut</th><th>Qualité</th><th></th></tr></thead>
+            <tbody id="admin-exams-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PATHOLOGIES CRUD -->
+      <section class="view" id="view-admin-pathologies">
+        <div class="section-title">
+          <h2>Pathologies</h2>
+          <button class="btn btn-primary" id="btn-add-path">+ Ajouter une pathologie</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nom</th><th>Catégorie</th><th>Spécialité</th><th>Examens liés</th><th>Statut</th><th>Qualité</th><th></th></tr></thead>
+            <tbody id="admin-paths-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- COSTS & TARIFFS -->
+      <section class="view" id="view-admin-costs">
+        <h2>Coûts &amp; tarifs</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Examen</th><th>Coûts directs</th><th>Coûts indirects</th><th>Coût complet (moyen)</th><th>Min – Max</th><th>Tarif en vigueur</th><th>Statut tarif</th><th></th></tr></thead>
+            <tbody id="admin-costs-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FICHE DE COÛT -->
+      <section class="view" id="view-admin-costsheet"><div id="costsheet-root"></div></section>
+
+      <!-- ÉDITEUR PATHOLOGIE -->
+      <section class="view" id="view-admin-pathology"><div id="pathology-root"></div></section>
+
+      <!-- SOURCES CRUD -->
+      <section class="view" id="view-admin-sources">
+        <div class="section-title">
+          <h2>Sources</h2>
+          <button class="btn btn-primary" id="btn-add-source">+ Ajouter une source</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Titre</th><th>Type</th><th>Année</th><th>Statut</th><th></th></tr></thead>
+            <tbody id="admin-sources-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VALIDATION WORKFLOW -->
+      <section class="view" id="view-admin-validation">
+        <h2>Validation des données</h2>
+        <p class="muted">Workflow : Brouillon → À vérifier → À valider → Validée → Publiée → Archivée. Aucune donnée saisie n'est publiée directement.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Élément</th><th>Type</th><th>Statut actuel</th><th>Action</th></tr></thead>
+            <tbody id="admin-validation-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- IMPORT / EXPORT -->
+      <section class="view" id="view-admin-import">
+        <h2>Import / Export</h2>
+        <div class="card" style="margin-bottom:16px;border-top-color:var(--gold);">
+          <h3>Sauvegarde complète — fichier de données (.json)</h3>
+          <p class="muted">Enregistre dans un fichier toutes les données saisies (examens, fiches de coût et variantes, tarifs, pathologies, parcours, sources, journal d'audit) et permet de les rouvrir plus tard, sur cet ordinateur ou un autre. Le navigateur conserve aussi une copie de travail automatique, mais seul le fichier fait foi pour un archivage ou un partage.</p>
+          <p><span class="js-file-status file-status"></span> · Dernier fichier : <span class="mono js-file-name">—</span></p>
+          <div class="btn-row">
+            <button class="btn btn-primary js-save-file">Enregistrer un fichier</button>
+            <button class="btn js-open-file">Ouvrir un fichier</button>
+            <button class="btn btn-ghost js-undo-import">Annuler la dernière ouverture</button>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Import Excel / CSV — Examens</h3>
+            <p class="muted">Étapes : upload → prévisualisation → détection des erreurs → détection des doublons → validation → importation. Aucune importation directe sans contrôle.</p>
+            <div class="field">
+              <label>Fichier CSV (colonnes : code,nom,discipline,unite)</label>
+              <input type="file" id="import-file" accept=".csv">
+            </div>
+            <div id="import-steps"></div>
+          </div>
+          <div class="card">
+            <h3>Export</h3>
+            <p class="muted">Exporter le référentiel courant.</p>
+            <div class="btn-row">
+              <button class="btn" id="export-exams-csv">Exporter examens (CSV)</button>
+              <button class="btn" id="export-report-json">Exporter rapport synthétique (JSON)</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AUDIT -->
+      <section class="view" id="view-admin-audit">
+        <h2>Journal d'audit</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Heure</th><th>Utilisateur</th><th>Action</th><th>Cible</th><th>Ancienne valeur</th><th>Nouvelle valeur</th><th>Justification</th></tr></thead>
+            <tbody id="admin-audit-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section class="view" id="view-admin-users">
+        <h2>Gestion des utilisateurs</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Nom</th><th>Rôle</th><th>Statut</th></tr></thead>
+            <tbody id="admin-users-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- VERSIONS -->
+      <section class="view" id="view-admin-versions">
+        <h2>Versions de la base</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Version</th><th>Date</th><th>Commentaire</th></tr></thead>
+            <tbody id="admin-versions-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+
+<script>
+/* ============================================================
+   BIO-ECONOMICS LAB — data.js
+   Couche de données. Conçue pour être remplacée plus tard par
+   des appels API (Frontend -> API -> Backend -> SQL) sans que
+   app.js / admin.js n'aient à changer de signature.
+
+   ⚠ DONNÉES DE DÉMONSTRATION — DEMO — NOT FOR CLINICAL OR
+   ECONOMIC DECISION. Aucune donnée nominative de patient.
+   ============================================================ */
+
+const DB_KEY = "biolab_db_v1";
+const APP_VERSION = "1.0.0-DEMO";
+
+const STATUTS = ["BROUILLON", "A_VERIFIER", "A_VALIDER", "VALIDEE", "PUBLIEE", "ARCHIVEE"];
+const STATUT_LABELS = {
+  BROUILLON: "Brouillon",
+  A_VERIFIER: "À vérifier",
+  A_VALIDER: "À valider",
+  VALIDEE: "Validée",
+  PUBLIEE: "Publiée",
+  ARCHIVEE: "Archivée"
+};
+
+const ROLES = ["ADMINISTRATEUR", "DATA_MANAGER", "EXPERT_SCIENTIFIQUE", "CONTRIBUTEUR", "UTILISATEUR"];
+
+const PHASES = [
+  "DIAGNOSTIC",
+  "BILAN_INITIAL",
+  "SURVEILLANCE",
+  "EFFICACITE_TRAITEMENT",
+  "SECURITE_EFFETS_INDESIRABLES",
+  "SUIVI_LONG_TERME"
+];
+const PHASE_LABELS = {
+  DIAGNOSTIC: "Diagnostic",
+  BILAN_INITIAL: "Bilan initial",
+  SURVEILLANCE: "Surveillance",
+  EFFICACITE_TRAITEMENT: "Efficacité du traitement",
+  SECURITE_EFFETS_INDESIRABLES: "Sécurité / effets indésirables",
+  SUIVI_LONG_TERME: "Suivi à long terme"
+};
+
+/* ---------- Seed (DEMO) ---------- */
+function seedData() {
+  const now = "2026-09-16";
+
+  const sources = [
+    { id: "SRC-1", type: "referentiel_national", titre: "Nomenclature des actes de biologie médicale (référentiel interne)", organisme: "Laboratoire central (démo)", annee: 2026, url: "", doi: "", dateConsultation: now, commentaire: "Base tarifaire interne de démonstration.", statut: "PUBLIEE" },
+    { id: "SRC-2", type: "guideline", titre: "Recommandations de surveillance biologique du diabète de type 2 (exemple générique)", organisme: "Société savante (démo)", annee: 2025, url: "", doi: "", dateConsultation: now, commentaire: "Exemple illustratif, non officiel.", statut: "PUBLIEE" },
+    { id: "SRC-3", type: "estimation_interne", titre: "Estimation interne des coûts indirects du laboratoire", organisme: "Laboratoire central (démo)", annee: 2026, url: "", doi: "", dateConsultation: now, commentaire: "Estimation, pas une donnée officielle.", statut: "A_VALIDER" }
+  ];
+
+  const exams = [
+    { id: "EX-GLY", code: "GLY", nom: "Glycémie à jeun", synonymes: "Glucose", discipline: "Biochimie", sousDiscipline: "Métabolisme glucidique", matrice: "Sang veineux", prelevement: "Tube fluoré", methode: "Enzymatique (hexokinase)", automate: "Automate biochimie (démo)", unite: "g/L", delai: "4h", urgence: false, statut: "PUBLIEE", version: 3, dateCreation: "2026-01-10", dateModif: "2026-08-01" },
+    { id: "EX-HBA1C", code: "HBA1C", nom: "Hémoglobine glyquée (HbA1c)", synonymes: "HbA1c", discipline: "Biochimie", sousDiscipline: "Métabolisme glucidique", matrice: "Sang total EDTA", prelevement: "Tube EDTA", methode: "HPLC", automate: "Automate HPLC (démo)", unite: "%", delai: "24h", urgence: false, statut: "PUBLIEE", version: 2, dateCreation: "2026-01-10", dateModif: "2026-07-15" },
+    { id: "EX-CREAT", code: "CREAT", nom: "Créatininémie", synonymes: "Créatinine", discipline: "Biochimie", sousDiscipline: "Fonction rénale", matrice: "Sang veineux", prelevement: "Tube sec", methode: "Jaffé compensé", automate: "Automate biochimie (démo)", unite: "mg/L", delai: "4h", urgence: true, statut: "PUBLIEE", version: 4, dateCreation: "2026-01-10", dateModif: "2026-09-01" },
+    { id: "EX-DFG", code: "DFG", nom: "Débit de filtration glomérulaire estimé", synonymes: "eGFR, clairance estimée", discipline: "Biochimie", sousDiscipline: "Fonction rénale", matrice: "Calculé", prelevement: "—", methode: "Formule CKD-EPI (calcul)", automate: "Calcul logiciel", unite: "mL/min/1.73m²", delai: "4h", urgence: true, statut: "PUBLIEE", version: 1, dateCreation: "2026-02-01", dateModif: "2026-02-01" },
+    { id: "EX-BU", code: "BU", nom: "Bilan lipidique (cholestérol total, LDL, HDL, triglycérides)", synonymes: "EAL", discipline: "Biochimie", sousDiscipline: "Métabolisme lipidique", matrice: "Sang veineux à jeun", prelevement: "Tube sec", methode: "Enzymatique colorimétrique", automate: "Automate biochimie (démo)", unite: "g/L", delai: "6h", urgence: false, statut: "PUBLIEE", version: 2, dateCreation: "2026-01-15", dateModif: "2026-06-01" },
+    { id: "EX-K", code: "K", nom: "Ionogramme sanguin (Na, K, Cl)", synonymes: "Ionogramme", discipline: "Biochimie", sousDiscipline: "Équilibre hydro-électrolytique", matrice: "Sang veineux", prelevement: "Tube hépariné", methode: "Potentiométrie", automate: "Automate biochimie (démo)", unite: "mmol/L", delai: "2h", urgence: true, statut: "PUBLIEE", version: 3, dateCreation: "2026-01-10", dateModif: "2026-08-20" },
+    { id: "EX-MICROALB", code: "MICROALB", nom: "Microalbuminurie", synonymes: "Rapport albumine/créatinine urinaire", discipline: "Biochimie", sousDiscipline: "Fonction rénale", matrice: "Urines", prelevement: "Échantillon urinaire", methode: "Immunoturbidimétrie", automate: "Automate biochimie (démo)", unite: "mg/g créat.", delai: "24h", urgence: false, statut: "A_VALIDER", version: 1, dateCreation: "2026-05-01", dateModif: "2026-05-01" },
+    { id: "EX-ALAT", code: "ALAT", nom: "ALAT (transaminases)", synonymes: "ALT, SGPT", discipline: "Biochimie", sousDiscipline: "Fonction hépatique", matrice: "Sang veineux", prelevement: "Tube sec", methode: "Cinétique UV", automate: "Automate biochimie (démo)", unite: "UI/L", delai: "4h", urgence: false, statut: "PUBLIEE", version: 2, dateCreation: "2026-01-10", dateModif: "2026-05-10" }
+  ];
+
+  const examCosts = [
+    { id: "COST-GLY", examId: "EX-GLY", reactifs: 45, calibrateurs: 5, cqi: 4, consommables: 8, prelevement: 3, autresDirects: 0, personnel: 30, maintenance: 6, amortissement: 4, energie: 2, dechets: 1, informatique: 2, locaux: 5, autresIndirects: 0, devise: "DZD", version: 2, statut: "PUBLIEE", dateModif: "2026-08-01" },
+    { id: "COST-HBA1C", examId: "EX-HBA1C", reactifs: 320, calibrateurs: 20, cqi: 15, consommables: 10, prelevement: 3, autresDirects: 0, personnel: 60, maintenance: 25, amortissement: 20, energie: 5, dechets: 2, informatique: 3, locaux: 8, autresIndirects: 0, devise: "DZD", version: 1, statut: "PUBLIEE", dateModif: "2026-07-15" },
+    { id: "COST-CREAT", examId: "EX-CREAT", reactifs: 40, calibrateurs: 5, cqi: 4, consommables: 8, prelevement: 3, autresDirects: 0, personnel: 30, maintenance: 6, amortissement: 4, energie: 2, dechets: 1, informatique: 2, locaux: 5, autresIndirects: 0, devise: "DZD", version: 3, statut: "PUBLIEE", dateModif: "2026-09-01" },
+    { id: "COST-DFG", examId: "EX-DFG", reactifs: 0, calibrateurs: 0, cqi: 0, consommables: 0, prelevement: 0, autresDirects: 0, personnel: 10, maintenance: 0, amortissement: 0, energie: 1, dechets: 0, informatique: 3, locaux: 0, autresIndirects: 0, devise: "DZD", version: 1, statut: "PUBLIEE", dateModif: "2026-02-01" },
+    { id: "COST-BU", examId: "EX-BU", reactifs: 180, calibrateurs: 15, cqi: 12, consommables: 10, prelevement: 3, autresDirects: 0, personnel: 40, maintenance: 15, amortissement: 10, energie: 3, dechets: 1, informatique: 2, locaux: 6, autresIndirects: 0, devise: "DZD", version: 2, statut: "PUBLIEE", dateModif: "2026-06-01" },
+    { id: "COST-K", examId: "EX-K", reactifs: 60, calibrateurs: 8, cqi: 6, consommables: 8, prelevement: 3, autresDirects: 0, personnel: 25, maintenance: 8, amortissement: 5, energie: 2, dechets: 1, informatique: 2, locaux: 5, autresIndirects: 0, devise: "DZD", version: 2, statut: "PUBLIEE", dateModif: "2026-08-20" },
+    { id: "COST-MICROALB", examId: "EX-MICROALB", reactifs: 150, calibrateurs: 12, cqi: 10, consommables: 8, prelevement: 3, autresDirects: 0, personnel: 30, maintenance: 10, amortissement: 8, energie: 2, dechets: 1, informatique: 2, locaux: 5, autresIndirects: 0, devise: "DZD", version: 1, statut: "A_VALIDER", dateModif: "2026-05-01" },
+    { id: "COST-ALAT", examId: "EX-ALAT", reactifs: 55, calibrateurs: 6, cqi: 5, consommables: 8, prelevement: 3, autresDirects: 0, personnel: 25, maintenance: 6, amortissement: 4, energie: 2, dechets: 1, informatique: 2, locaux: 5, autresIndirects: 0, devise: "DZD", version: 2, statut: "PUBLIEE", dateModif: "2026-05-10" }
+  ];
+
+  // Fiche détaillée DEMO (glycémie) : les champs hérités sont recalculés depuis la fiche
+  examCosts.find(c => c.id === "COST-GLY").fiche = CostEngine.exampleFiche();
+  examCosts.forEach(c => { if (c.fiche) CostEngine.mirrorLegacy(c); });
+
+  // Historique de tarifs — jamais écrasé, seulement de nouvelles lignes
+  const tariffs = [
+    { id: "TAR-GLY-1", examId: "EX-GLY", montant: 300, devise: "DZD", type: "demo", source: "SRC-1", dateDebut: "2026-01-01", dateFin: "2026-12-31", version: 1, statut: "PUBLIEE" },
+    { id: "TAR-HBA1C-1", examId: "EX-HBA1C", montant: 1200, devise: "DZD", type: "demo", source: "SRC-1", dateDebut: "2026-01-01", dateFin: "2026-12-31", version: 1, statut: "PUBLIEE" },
+    { id: "TAR-CREAT-1", examId: "EX-CREAT", montant: 350, devise: "DZD", type: "demo", source: "SRC-1", dateDebut: "2026-01-01", dateFin: "2026-06-30", version: 1, statut: "ARCHIVEE" },
+    { id: "TAR-CREAT-2", examId: "EX-CREAT", montant: 380, devise: "DZD", type: "demo", source: "SRC-1", dateDebut: "2026-07-01", dateFin: "2026-12-31", version: 2, statut: "PUBLIEE" },
+    { id: "TAR-DFG-1", examId: "EX-DFG", montant: 0, devise: "DZD", type: "demo", source: "SRC-1", dateDebut: "2026-01-01", dateFin: "2026-12-31", version: 1, statut: "PUBLIEE" },
+    { id: "TAR-BU-1", examId: "EX-BU", montant: 900, devise: "DZD", type: "demo", source: "SRC-1", dateDebut: "2026-01-01", dateFin: "2026-12-31", version: 1, statut: "PUBLIEE" },
+    { id: "TAR-K-1", examId: "EX-K", montant: 400, devise: "DZD", type: "demo", source: "SRC-1", dateDebut: "2026-01-01", dateFin: "2026-12-31", version: 1, statut: "PUBLIEE" },
+    { id: "TAR-MICROALB-1", examId: "EX-MICROALB", montant: 700, devise: "DZD", type: "demo", source: "SRC-1", dateDebut: "2026-01-01", dateFin: "2026-12-31", version: 1, statut: "A_VALIDER" },
+    { id: "TAR-ALAT-1", examId: "EX-ALAT", montant: 350, devise: "DZD", type: "demo", source: "SRC-1", dateDebut: "2026-01-01", dateFin: "2026-12-31", version: 1, statut: "PUBLIEE" }
+  ];
+
+  const pathologies = [
+    { id: "PATH-DT2", nom: "Diabète de type 2", synonymes: "DT2", categorie: "Métabolique", specialite: "Endocrinologie", population: "Adulte", description: "Pathologie métabolique chronique caractérisée par une hyperglycémie. Exemple pédagogique.", source: "SRC-2", dateValidation: "2026-06-01", version: 1, statut: "PUBLIEE" },
+    { id: "PATH-HTA", nom: "Hypertension artérielle", synonymes: "HTA", categorie: "Cardiovasculaire", specialite: "Cardiologie", population: "Adulte", description: "Élévation chronique de la pression artérielle. Exemple pédagogique.", source: "SRC-2", dateValidation: "2026-06-01", version: 1, statut: "PUBLIEE" },
+    { id: "PATH-IR", nom: "Insuffisance rénale chronique", synonymes: "IRC", categorie: "Néphrologique", specialite: "Néphrologie", population: "Adulte", description: "Altération progressive et durable de la fonction rénale. Exemple pédagogique.", source: "SRC-2", dateValidation: "2026-06-01", version: 1, statut: "A_VALIDER" }
+  ];
+
+  const pathwayExams = [
+    // Diabète type 2
+    { id: "PW-1", pathologieId: "PATH-DT2", examId: "EX-GLY", indication: "Confirmation diagnostique", phase: "DIAGNOSTIC", frequence: "Ponctuelle (2 dosages)", population: "Adulte", source: "SRC-2", niveauRecommandation: "Fort (exemple)", commentaire: "", statut: "PUBLIEE" },
+    { id: "PW-2", pathologieId: "PATH-DT2", examId: "EX-HBA1C", indication: "Confirmation diagnostique / suivi équilibre", phase: "BILAN_INITIAL", frequence: "1x à l'inclusion", population: "Adulte", source: "SRC-2", niveauRecommandation: "Fort (exemple)", commentaire: "", statut: "PUBLIEE" },
+    { id: "PW-3", pathologieId: "PATH-DT2", examId: "EX-HBA1C", indication: "Suivi de l'équilibre glycémique", phase: "SURVEILLANCE", frequence: "Tous les 3 mois", population: "Adulte", source: "SRC-2", niveauRecommandation: "Fort (exemple)", commentaire: "", statut: "PUBLIEE" },
+    { id: "PW-4", pathologieId: "PATH-DT2", examId: "EX-CREAT", indication: "Surveillance de la fonction rénale", phase: "SURVEILLANCE", frequence: "1x / an", population: "Adulte", source: "SRC-2", niveauRecommandation: "Modéré (exemple)", commentaire: "", statut: "PUBLIEE" },
+    { id: "PW-5", pathologieId: "PATH-DT2", examId: "EX-MICROALB", indication: "Dépistage néphropathie diabétique", phase: "SURVEILLANCE", frequence: "1x / an", population: "Adulte", source: "SRC-2", niveauRecommandation: "Modéré (exemple)", commentaire: "", statut: "A_VALIDER" },
+    { id: "PW-6", pathologieId: "PATH-DT2", examId: "EX-BU", indication: "Surveillance du risque cardiovasculaire", phase: "SURVEILLANCE", frequence: "1x / an", population: "Adulte", source: "SRC-2", niveauRecommandation: "Modéré (exemple)", commentaire: "", statut: "PUBLIEE" },
+    { id: "PW-7", pathologieId: "PATH-DT2", examId: "EX-ALAT", indication: "Sécurité (certains traitements)", phase: "SECURITE_EFFETS_INDESIRABLES", frequence: "1x / an", population: "Adulte", source: "SRC-2", niveauRecommandation: "Faible (exemple)", commentaire: "Exemple générique, non spécifique à une molécule.", statut: "PUBLIEE" },
+    // HTA
+    { id: "PW-8", pathologieId: "PATH-HTA", examId: "EX-K", indication: "Bilan avant traitement", phase: "BILAN_INITIAL", frequence: "1x à l'inclusion", population: "Adulte", source: "SRC-2", niveauRecommandation: "Fort (exemple)", commentaire: "", statut: "PUBLIEE" },
+    { id: "PW-9", pathologieId: "PATH-HTA", examId: "EX-CREAT", indication: "Bilan avant traitement / surveillance", phase: "BILAN_INITIAL", frequence: "1x à l'inclusion", population: "Adulte", source: "SRC-2", niveauRecommandation: "Fort (exemple)", commentaire: "", statut: "PUBLIEE" },
+    { id: "PW-10", pathologieId: "PATH-HTA", examId: "EX-K", indication: "Surveillance sous traitement (ex. diurétiques)", phase: "SECURITE_EFFETS_INDESIRABLES", frequence: "1 à 2x / an", population: "Adulte", source: "SRC-2", niveauRecommandation: "Modéré (exemple)", commentaire: "", statut: "PUBLIEE" },
+    // IRC
+    { id: "PW-11", pathologieId: "PATH-IR", examId: "EX-CREAT", indication: "Diagnostic / suivi", phase: "DIAGNOSTIC", frequence: "Ponctuelle", population: "Adulte", source: "SRC-2", niveauRecommandation: "Fort (exemple)", commentaire: "", statut: "PUBLIEE" },
+    { id: "PW-12", pathologieId: "PATH-IR", examId: "EX-DFG", indication: "Stadification", phase: "DIAGNOSTIC", frequence: "Ponctuelle", population: "Adulte", source: "SRC-2", niveauRecommandation: "Fort (exemple)", commentaire: "", statut: "PUBLIEE" },
+    { id: "PW-13", pathologieId: "PATH-IR", examId: "EX-K", indication: "Surveillance des complications", phase: "SUIVI_LONG_TERME", frequence: "Tous les 3 à 6 mois", population: "Adulte", source: "SRC-2", niveauRecommandation: "Modéré (exemple)", commentaire: "", statut: "A_VALIDER" }
+  ];
+
+  const users = [
+    { id: "U-1", nom: "Admin Démo", role: "ADMINISTRATEUR", actif: true },
+    { id: "U-2", nom: "Data Manager Démo", role: "DATA_MANAGER", actif: true },
+    { id: "U-3", nom: "Expert Scientifique Démo", role: "EXPERT_SCIENTIFIQUE", actif: true },
+    { id: "U-4", nom: "Contributeur Démo", role: "CONTRIBUTEUR", actif: true },
+    { id: "U-5", nom: "Utilisateur Démo", role: "UTILISATEUR", actif: true }
+  ];
+
+  const auditLog = [
+    { id: "AUD-1", utilisateur: "Admin Démo", date: "2026-09-01", heure: "10:12", action: "MODIFICATION", cible: "Tarif EX-CREAT", ancienneValeur: "350 DZD", nouvelleValeur: "380 DZD", justification: "Nouvelle facture fournisseur (exemple)." },
+    { id: "AUD-2", utilisateur: "Expert Scientifique Démo", date: "2026-08-01", heure: "09:00", action: "VALIDATION", cible: "Examen EX-GLY", ancienneValeur: "À valider", nouvelleValeur: "Publiée", justification: "Revue scientifique effectuée (exemple)." },
+    { id: "AUD-3", utilisateur: "Contributeur Démo", date: "2026-05-01", heure: "14:30", action: "CREATION", cible: "Examen EX-MICROALB", ancienneValeur: "—", nouvelleValeur: "Brouillon", justification: "Ajout d'un nouvel examen (exemple)." }
+  ];
+
+  const versions = [
+    { id: "V-1", numero: "1.0", date: "2026-09-16", commentaire: "Version initiale du prototype BIO-ECONOMICS LAB (données DEMO)." }
+  ];
+
+  return { sources, exams, examCosts, tariffs, pathologies, pathwayExams, users, auditLog, versions };
+}
+
+/* ---------- Moteur de calcul des coûts (module pur) ---------- */
+/* ============================================================
+   CostEngine — estimation du coût complet d'un examen biologique
+   Approche : micro-costing ascendant (activity-based costing) à la
+   perspective de l'établissement. Unité de coût : un résultat rendu.
+
+   Chaque rubrique est soit CALCULÉE à partir des champs saisis, soit
+   FORCÉE manuellement (valeur + justification obligatoire), soit
+   marquée N/A. Le coût complet ne change pas selon la classification
+   direct/indirect : seule la présentation en dépend (cahier des charges §5).
+
+   ⚠ Les valeurs par défaut des paramètres généraux sont des
+   HYPOTHÈSES À VALIDER (voir DEFAULT_CTX).
+   ============================================================ */
+const CostEngine = (function () {
+  "use strict";
+
+  const RUBRIQUES = [
+    { key: "reactif",         groupe: "direct",   label: "Réactifs" },
+    { key: "forfaitConso",    groupe: "direct",   label: "Consommables, contrôles, calibrateurs et eau distillée", optionnelle: true },
+    { key: "calibrateur",     groupe: "direct",   label: "Calibrateurs" },
+    { key: "cq",              groupe: "direct",   label: "Contrôles qualité" },
+    { key: "consommables",    groupe: "direct",   label: "Consommables" },
+    { key: "prelevement",     groupe: "direct",   label: "Prélèvement" },
+    { key: "autresDirects",   groupe: "direct",   label: "Autres coûts directs" },
+    { key: "personnel",       groupe: "indirect", label: "Personnel" },
+    { key: "maintenance",     groupe: "indirect", label: "Maintenance" },
+    { key: "amortissement",   groupe: "indirect", label: "Amortissement des équipements" },
+    { key: "energie",         groupe: "indirect", label: "Énergie" },
+    { key: "dechets",         groupe: "indirect", label: "Gestion des déchets" },
+    { key: "informatique",    groupe: "indirect", label: "Informatique (LIS)" },
+    { key: "locaux",          groupe: "indirect", label: "Locaux" },
+    { key: "autresIndirects", groupe: "indirect", label: "Autres coûts indirects" }
+  ];
+
+  const ORIGINES = [
+    ["", "— origine de la donnée —"],
+    ["facture", "Facture / bon de commande"],
+    ["contrat", "Contrat"],
+    ["notice", "Notice du fabricant"],
+    ["comptable", "Données comptables / RH"],
+    ["mesure", "Mesure interne (chronométrage, relevé)"],
+    ["litterature", "Littérature / autre établissement"],
+    ["estimation", "Estimation interne (non officielle)"]
+  ];
+
+  // HYPOTHÈSES À VALIDER — à aligner sur le contexte de l'étude.
+  const DEFAULT_CTX = {
+    devise: "DZD",
+    anneePrix: 2026,
+    volume: "",              // résultats rendus par an pour cet examen (à saisir)
+    joursFonctionnement: 300, // jours où l'automate tourne (passes de CQ)
+    joursTravail: 220,       // jours travaillés par agent et par an
+    heuresJour: 8,
+    productivite: 80,        // % du temps payé réellement productif
+    methodeCapital: "annuite", // "annuite" (avec taux) ou "lineaire"
+    taux: 3,                 // % — taux d'actualisation si annuité
+    approche: "financiere"   // "financiere" | "economique"
+  };
+
+  /* ---------- utilitaires numériques ---------- */
+  const clean = x => (x === null || x === undefined) ? "" : String(x).trim().replace(",", ".");
+  const filled = x => clean(x) !== "" && isFinite(Number(clean(x)));
+  const num = x => filled(x) ? Number(clean(x)) : 0;
+  const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  const sum = arr => arr.reduce((s, x) => s + x, 0);
+
+  // facteur d'annuité : (1 - (1+r)^-n) / r ; vaut n si r = 0
+  function annuityFactor(n, r) {
+    if (n <= 0) return 0;
+    return r === 0 ? n : (1 - Math.pow(1 + r, -n)) / r;
+  }
+  // coût annuel équivalent d'un équipement : (K - S/(1+r)^n) / A(n, r)
+  // r = 0  =>  amortissement linéaire (K - S) / n
+  function eac(K, S, n, r) {
+    if (n <= 0) return 0;
+    return (K - S / Math.pow(1 + r, n)) / annuityFactor(n, r);
+  }
+
+  function shareOf(base, total, W, rub, label) {
+    if (!filled(base) && !filled(total)) {
+      W.push({ rub, msg: `${label} : clé de répartition non renseignée — 100 % imputé à cet examen.` });
+      return 1;
+    }
+    const b = num(base), t = num(total);
+    if (t <= 0) { W.push({ rub, msg: `${label} : total de la clé nul ou manquant — 100 % imputé.` }); return 1; }
+    if (b > t) { W.push({ rub, msg: `${label} : base supérieure au total de la clé — part plafonnée à 100 %.` }); return 1; }
+    return b / t;
+  }
+
+  /* ---------- structures vierges ---------- */
+  const blankLine = kind => ({
+    lignes: { d: "", pu: "", q: "" },
+    temps:  { d: "", salaire: "", min: "" },
+    alloc:  { d: "", coutAn: "", base: "", total: "", cle: "" },
+    equips: { d: "", statut: "achete", prix: "", residuel: "", duree: "", base: "", total: "" }
+  }[kind]);
+  const withD = (kind, d) => Object.assign(blankLine(kind), { d });
+  const common = () => ({ manuel: "", justif: "", origine: "", na: false });
+
+  function emptyFiche(devise) {
+    return {
+      ctx: Object.assign({}, DEFAULT_CTX, { devise: devise || "DZD" }),
+      rub: {
+        reactif: Object.assign(common(), { in: { prixCoffret: "", testsParCoffret: "", tauxRepetition: "", tauxPerte: "", calibrationsAn: "", replicatsCalibration: "", niveauxCQ: "", frequenceCQJour: "" } }),
+        forfaitConso: Object.assign(common(), { in: { mode: "annuel", montant: "", base: "", total: "" }, couvre: { consommables: true, cq: true, calibrateur: true, eau: true } }),
+        calibrateur: Object.assign(common(), { in: { prixUnite: "", nbUnitesAn: "", partage: "" } }),
+        cq: Object.assign(common(), { in: { prixUnite: "", nbUnitesAn: "", partage: "" } }),
+        consommables: Object.assign(common(), { lignes: [withD("lignes", "Cupule / godet"), withD("lignes", "Embout / pointe"), withD("lignes", "Gants")] }),
+        prelevement: Object.assign(common(), { in: { testsParPrelevement: "" }, lignes: [withD("lignes", "Tube de prélèvement"), withD("lignes", "Aiguille + support"), withD("lignes", "Antiseptique / compresse")] }),
+        autresDirects: Object.assign(common(), { lignes: [] }),
+        personnel: Object.assign(common(), { temps: [withD("temps", "Technicien / opérateur"), withD("temps", "Biologiste (validation)")], quotes: [] }),
+        maintenance: Object.assign(common(), { alloc: [withD("alloc", "Contrat de maintenance de l'analyseur")] }),
+        amortissement: Object.assign(common(), { equips: [withD("equips", "Analyseur")] }),
+        energie: Object.assign(common(), { alloc: [withD("alloc", "Électricité du service")] }),
+        dechets: Object.assign(common(), { alloc: [withD("alloc", "Collecte et traitement des DASRI")] }),
+        informatique: Object.assign(common(), { alloc: [withD("alloc", "LIS : licence + maintenance")] }),
+        locaux: Object.assign(common(), { alloc: [withD("alloc", "Locaux : valeur locative + entretien")] }),
+        autresIndirects: Object.assign(common(), { alloc: [] })
+      }
+    };
+  }
+
+  /* ---------- calculs par rubrique ---------- */
+  function coutMinute(salaireMensuel, ctx) {
+    const minutes = num(ctx.joursTravail) * num(ctx.heuresJour) * 60 * num(ctx.productivite) / 100;
+    return minutes > 0 ? salaireMensuel * 12 / minutes : 0;
+  }
+
+  function calcReactif(r, ctx, V, W) {
+    const i = r.in || {};
+    const prix = num(i.prixCoffret), nt = num(i.testsParCoffret);
+    if (!(prix > 0 && nt > 0)) return { valeur: 0, renseigne: false };
+    if (V <= 0) return { valeur: 0, renseigne: true, bloque: true };
+    const rep = clamp(num(i.tauxRepetition), 0, 100) / 100;
+    const perte = clamp(num(i.tauxPerte), 0, 99) / 100;
+    const coutRun = prix / nt;
+    const runsPat = V * (1 + rep);
+    const runsCQ = num(i.niveauxCQ) * num(i.frequenceCQJour) * num(ctx.joursFonctionnement);
+    const runsCal = num(i.calibrationsAn) * num(i.replicatsCalibration);
+    if (num(i.niveauxCQ) * num(i.frequenceCQJour) > 0 && num(ctx.joursFonctionnement) <= 0) {
+      W.push({ rub: "reactif", msg: "Jours de fonctionnement non renseignés : les passes de CQ ne sont pas comptées." });
+    }
+    const annuel = (runsPat + runsCQ + runsCal) * coutRun / (1 - perte);
+    return { valeur: annuel / V, renseigne: true, info: { coutRun, runsPat, runsCQ, runsCal, annuel } };
+  }
+
+  function calcUnites(r, V, key, W) {
+    const i = r.in || {};
+    const prix = num(i.prixUnite), nb = num(i.nbUnitesAn);
+    if (!(prix > 0 && nb > 0)) return { valeur: 0, renseigne: false };
+    if (V <= 0) return { valeur: 0, renseigne: true, bloque: true };
+    const partage = Math.max(1, num(i.partage) || 1);
+    const annuel = prix * nb / partage;
+    return { valeur: annuel / V, renseigne: true, info: { annuel, partage } };
+  }
+
+  // Coût global regroupé (consommables, contrôles, calibrateurs, eau distillée), sans ventilation par composant.
+  // mode "annuel" : montant des achats de l'année × part de l'examen (facultative) ÷ volume ; mode "examen" : montant par résultat.
+  function calcForfait(r, V, W) {
+    const i = r.in || {};
+    const m = num(i.montant);
+    if (!(m > 0)) return { valeur: 0, renseigne: false };
+    if (i.mode === "examen") return { valeur: m, renseigne: true, info: { mode: "examen" } };
+    if (V <= 0) return { valeur: 0, renseigne: true, bloque: true };
+    let part = 1;
+    if (filled(i.base) || filled(i.total)) part = shareOf(i.base, i.total, W, "forfaitConso", "Coût global regroupé");
+    return { valeur: m * part / V, renseigne: true, info: { mode: "annuel", part } };
+  }
+
+  function calcLignes(lines) {
+    const res = (lines || []).map(l => {
+      const pu = num(l.pu), q = num(l.q);
+      return { valeur: pu * q, renseigne: pu > 0 && q > 0 };
+    });
+    return { res, total: sum(res.map(x => x.valeur)), renseigne: res.some(x => x.renseigne) };
+  }
+
+  function calcPersonnel(r, ctx, V, W) {
+    const tempsRes = (r.temps || []).map(l => {
+      const s = num(l.salaire), m = num(l.min);
+      const cm = coutMinute(s, ctx);
+      return { valeur: cm * m, renseigne: s > 0 && m > 0, extra: cm };
+    });
+    if ((r.temps || []).some(l => num(l.salaire) > 0) && coutMinute(1, ctx) === 0) {
+      W.push({ rub: "personnel", msg: "Jours travaillés, heures par jour ou productivité nuls : coût par minute incalculable." });
+    }
+    const quotesRes = (r.quotes || []).map((l, i) => {
+      const c = num(l.coutAn);
+      if (!(c > 0)) return { valeur: 0, renseigne: false, extra: null };
+      if (V <= 0) return { valeur: 0, renseigne: true, extra: null, bloque: true };
+      const s = shareOf(l.base, l.total, W, "personnel", l.d || `Quote-part ${i + 1}`);
+      return { valeur: c * s / V, renseigne: true, extra: s };
+    });
+    const renseigne = tempsRes.some(x => x.renseigne) || quotesRes.some(x => x.renseigne);
+    const bloque = quotesRes.some(x => x.bloque);
+    return {
+      valeur: sum(tempsRes.map(x => x.valeur)) + sum(quotesRes.map(x => x.valeur)),
+      renseigne, bloque: bloque && !tempsRes.some(x => x.renseigne),
+      lignes: { temps: tempsRes, quotes: quotesRes }
+    };
+  }
+
+  function calcAlloc(r, V, key, W) {
+    const res = (r.alloc || []).map((l, i) => {
+      const c = num(l.coutAn);
+      if (!(c > 0)) return { valeur: 0, renseigne: false, extra: null };
+      if (V <= 0) return { valeur: 0, renseigne: true, extra: null, bloque: true };
+      const s = shareOf(l.base, l.total, W, key, l.d || `Ligne ${i + 1}`);
+      return { valeur: c * s / V, renseigne: true, extra: s };
+    });
+    return {
+      valeur: sum(res.map(x => x.valeur)),
+      renseigne: res.some(x => x.renseigne),
+      bloque: res.some(x => x.bloque),
+      lignes: { alloc: res }
+    };
+  }
+
+  function calcEquips(r, ctx, V, W) {
+    const rate = ctx.methodeCapital === "annuite" ? num(ctx.taux) / 100 : 0;
+    const res = (r.equips || []).map((l, i) => {
+      const statut = l.statut || "achete";
+      const label = l.d || `Équipement ${i + 1}`;
+      if (statut !== "achete" && ctx.approche !== "economique") {
+        const declare = !!(String(l.d || "").trim() || filled(l.prix));
+        return { valeur: 0, renseigne: declare, extra: null, note: "Capital non supporté par l'établissement (approche financière)" };
+      }
+      const K = num(l.prix), S = num(l.residuel), n = num(l.duree);
+      if (!(K > 0 && n > 0)) return { valeur: 0, renseigne: false, extra: null };
+      if (V <= 0) return { valeur: 0, renseigne: true, extra: null, bloque: true };
+      if (S > K) W.push({ rub: "amortissement", msg: `${label} : valeur résiduelle supérieure à la valeur d'acquisition.` });
+      const annuel = eac(K, S, n, rate);
+      const s = shareOf(l.base, l.total, W, "amortissement", label);
+      return { valeur: annuel * s / V, renseigne: true, extra: { annuel, part: s } };
+    });
+    return {
+      valeur: sum(res.map(x => x.valeur)),
+      renseigne: res.some(x => x.renseigne),
+      bloque: res.some(x => x.bloque),
+      lignes: { equips: res }
+    };
+  }
+
+  /* ---------- calcul complet d'une fiche ---------- */
+  function compute(fiche, ctxOverride) {
+    const ctx = Object.assign({}, DEFAULT_CTX, (fiche && fiche.ctx) || {}, ctxOverride || {});
+    const rub = (fiche && fiche.rub) || {};
+    const V = num(ctx.volume);
+    const W = [];
+    if (V <= 0) W.push({ rub: null, msg: "Volume annuel de l'examen non renseigné : les rubriques annuelles ne peuvent pas être ramenées à l'examen." });
+
+    const out = {};
+    let direct = 0, indirect = 0, nbForces = 0, renseignes = 0, optionnellesVides = 0;
+    let couvre = null; // rubriques détaillées couvertes par le coût global regroupé (si actif)
+    const vides = [];
+
+    RUBRIQUES.forEach(def => {
+      const r = rub[def.key] || {};
+      let c;
+      switch (def.key) {
+        case "reactif": c = calcReactif(r, ctx, V, W); break;
+        case "forfaitConso": c = calcForfait(r, V, W); break;
+        case "calibrateur": c = calcUnites(r, V, "calibrateur", W); break;
+        case "cq": c = calcUnites(r, V, "cq", W); break;
+        case "consommables": case "autresDirects": {
+          const l = calcLignes(r.lignes);
+          c = { valeur: l.total, renseigne: l.renseigne, lignes: { lignes: l.res } };
+          break;
+        }
+        case "prelevement": {
+          const l = calcLignes(r.lignes);
+          const tp = Math.max(1, num((r.in || {}).testsParPrelevement) || 1);
+          c = { valeur: l.total / tp, renseigne: l.renseigne, lignes: { lignes: l.res }, info: { partage: tp } };
+          break;
+        }
+        case "personnel": c = calcPersonnel(r, ctx, V, W); break;
+        case "amortissement": c = calcEquips(r, ctx, V, W); break;
+        default: c = calcAlloc(r, V, def.key, W);
+      }
+
+      let etat, final;
+      if (filled(r.manuel)) {
+        etat = "force"; final = num(r.manuel); nbForces++;
+        if (!String(r.justif || "").trim()) W.push({ rub: def.key, msg: `${def.label} : valeur manuelle sans justification.`, bloquant: true });
+        if (final < 0) W.push({ rub: def.key, msg: `${def.label} : valeur manuelle négative.`, bloquant: true });
+      } else if (r.na) { etat = "na"; final = 0; }
+      else if (c.bloque) { etat = "bloque"; final = 0; }
+      else if (c.renseigne) { etat = "calcule"; final = c.valeur; }
+      else { etat = "vide"; final = 0; }
+
+      if (def.key === "forfaitConso" && (etat === "calcule" || etat === "force")) {
+        const cv = r.couvre || {};
+        couvre = { consommables: !!cv.consommables, cq: !!cv.cq, calibrateur: !!cv.calibrateur };
+      } else if (couvre && couvre[def.key]) {
+        // rubrique détaillée déjà couverte par le coût global : vide → « inclus » ; remplie → risque de double comptage
+        if (etat === "vide") { etat = "inclus"; final = 0; }
+        else if (etat === "calcule" || etat === "force") W.push({ rub: def.key, msg: `${def.label} : déjà couvert(e) par la rubrique « Consommables, contrôles, calibrateurs et eau distillée » — risque de double comptage (videz l'une des deux ou décochez-la dans « Ce que ce montant couvre »).` });
+      }
+      if (def.optionnelle && etat === "vide") optionnellesVides++;
+      else if (etat === "force" || etat === "na" || etat === "calcule" || etat === "inclus") renseignes++; else vides.push(def.label);
+      if (def.groupe === "direct") direct += final; else indirect += final;
+
+      out[def.key] = Object.assign({}, c, {
+        key: def.key, label: def.label, groupe: def.groupe,
+        calcule: c.valeur, etat, final,
+        manuel: etat === "force" ? final : null,
+        origine: r.origine || "", justif: r.justif || ""
+      });
+    });
+
+    return {
+      ctx, rubriques: out, direct, indirect, complet: direct + indirect,
+      nbForces, completude: { renseignes, total: RUBRIQUES.length - optionnellesVides, vides },
+      warnings: W, bloquants: W.filter(w => w.bloquant)
+    };
+  }
+
+  // coût complet pour plusieurs niveaux de volume (les rubriques forcées restent inchangées)
+  function sensibilite(fiche, facteurs) {
+    const V = num(((fiche && fiche.ctx) || {}).volume);
+    if (V <= 0) return [];
+    return facteurs.map(f => {
+      const r = compute(fiche, { volume: V * f });
+      return { facteur: f, volume: V * f, direct: r.direct, indirect: r.indirect, complet: r.complet };
+    });
+  }
+
+  /* ---------- agrégation de plusieurs variantes (automates / marques) ---------- */
+  // items : [{label, res}] où res = compute(fiche). Une variante sans coût (complet = 0) est exclue.
+  function agreger(items, mode) {
+    const ok = items.filter(x => x.res.complet > 0);
+    const out = { n: ok.length, nTotal: items.length, exclus: items.filter(x => !(x.res.complet > 0)).map(x => x.label),
+                  mode: mode === "ponderee" ? "ponderee" : "simple", modeEffectif: "simple", avert: [] };
+    if (!ok.length) return Object.assign(out, { moyenne: { direct: 0, indirect: 0, complet: 0 }, min: null, max: null, rubriques: {} });
+    let w = ok.map(() => 1);
+    if (out.mode === "ponderee") {
+      const vols = ok.map(x => num(x.res.ctx.volume));
+      if (vols.every(v => v > 0)) { w = vols; out.modeEffectif = "ponderee"; }
+      else out.avert.push("Pondération impossible (volume manquant sur une variante) : moyenne simple utilisée.");
+    }
+    if (new Set(ok.map(x => x.res.ctx.devise)).size > 1) out.avert.push("Devises différentes entre variantes : moyenne non comparable.");
+    const Wt = sum(w);
+    const mean = f => sum(ok.map((x, i) => f(x.res) * w[i])) / Wt;
+    out.moyenne = { direct: mean(r => r.direct), indirect: mean(r => r.indirect), complet: mean(r => r.complet) };
+    out.rubriques = {};
+    RUBRIQUES.forEach(d => { out.rubriques[d.key] = mean(r => r.rubriques[d.key].final); });
+    const by = (a, b) => (a.res.complet <= b.res.complet ? a : b);
+    const mn = ok.reduce(by), mx = ok.reduce((a, b) => (a.res.complet >= b.res.complet ? a : b));
+    out.min = { complet: mn.res.complet, label: mn.label };
+    out.max = { complet: mx.res.complet, label: mx.label };
+    return out;
+  }
+
+  // Complète une fiche enregistrée avec une version plus ancienne (rubriques ajoutées depuis)
+  function normalize(f) {
+    const base = emptyFiche(f && f.ctx && f.ctx.devise);
+    f.ctx = Object.assign({}, DEFAULT_CTX, f.ctx || {});
+    f.rub = f.rub || {};
+    Object.keys(base.rub).forEach(k => { if (!f.rub[k]) f.rub[k] = base.rub[k]; });
+    return f;
+  }
+
+  /* ---------- compatibilité avec l'ancien format (totaux par rubrique) ---------- */
+  const LEGACY_MAP = {
+    reactif: "reactifs", forfaitConso: "forfaitConso", calibrateur: "calibrateurs", cq: "cqi", consommables: "consommables",
+    prelevement: "prelevement", autresDirects: "autresDirects", personnel: "personnel",
+    maintenance: "maintenance", amortissement: "amortissement", energie: "energie",
+    dechets: "dechets", informatique: "informatique", locaux: "locaux", autresIndirects: "autresIndirects"
+  };
+
+  function fromLegacy(c) {
+    const f = emptyFiche(c.devise);
+    RUBRIQUES.forEach(def => {
+      const v = c[LEGACY_MAP[def.key]];
+      if (typeof v !== "number") return;
+      const r = f.rub[def.key];
+      if (v === 0) { r.na = true; return; }
+      r.manuel = String(v);
+      r.justif = "Valeur initiale saisie globalement (DEMO), avant fiche détaillée.";
+      r.origine = "estimation";
+    });
+    return f;
+  }
+
+  function mirrorLegacy(c) {
+    const res = compute(c.fiche);
+    RUBRIQUES.forEach(def => { c[LEGACY_MAP[def.key]] = res.rubriques[def.key].final; });
+    c.devise = res.ctx.devise;
+    return c;
+  }
+
+  /* ---------- exemple chiffré (DONNÉES DE DÉMONSTRATION) ---------- */
+  function exampleFiche() {
+    const f = emptyFiche("DZD");
+    f.ctx.volume = "24000";
+    f.ctx.joursFonctionnement = 365;
+    const R = f.rub;
+    R.reactif.in = { prixCoffret: "22500", testsParCoffret: "500", tauxRepetition: "3", tauxPerte: "5", calibrationsAn: "12", replicatsCalibration: "3", niveauxCQ: "2", frequenceCQJour: "2" };
+    R.reactif.origine = "facture";
+    R.calibrateur.in = { prixUnite: "9000", nbUnitesAn: "12", partage: "10" };
+    R.calibrateur.origine = "facture";
+    R.cq.in = { prixUnite: "14000", nbUnitesAn: "8", partage: "12" };
+    R.cq.origine = "facture";
+    R.consommables.lignes = [
+      Object.assign(withD("lignes", "Cupule / godet"), { pu: "2.5", q: "1" }),
+      Object.assign(withD("lignes", "Gants (1 boîte de 100 paires = 1 200 DZD)"), { pu: "12", q: "0.02" })
+    ];
+    R.consommables.origine = "mesure";
+    R.prelevement.in = { testsParPrelevement: "2" };
+    R.prelevement.lignes = [
+      Object.assign(withD("lignes", "Tube fluoré"), { pu: "12", q: "1" }),
+      Object.assign(withD("lignes", "Aiguille + support"), { pu: "10", q: "1" }),
+      Object.assign(withD("lignes", "Antiseptique / compresse"), { pu: "3", q: "1" })
+    ];
+    R.prelevement.origine = "facture";
+    R.autresDirects.na = true;
+    R.personnel.temps = [
+      Object.assign(withD("temps", "Technicien / opérateur"), { salaire: "60000", min: "0.8" }),
+      Object.assign(withD("temps", "Biologiste (validation)"), { salaire: "150000", min: "0.3" })
+    ];
+    R.personnel.quotes = [
+      Object.assign(withD("alloc", "Encadrement + secrétariat du service"), { coutAn: "1200000", base: "24000", total: "600000", cle: "nombre d'examens du service" })
+    ];
+    R.personnel.origine = "comptable";
+    R.maintenance.alloc = [Object.assign(withD("alloc", "Contrat de maintenance de l'analyseur"), { coutAn: "900000", base: "24000", total: "300000", cle: "tests/an sur l'analyseur" })];
+    R.maintenance.origine = "contrat";
+    R.amortissement.equips = [Object.assign(withD("equips", "Analyseur de biochimie"), { statut: "achete", prix: "6000000", residuel: "0", duree: "8", base: "24000", total: "300000" })];
+    R.amortissement.origine = "comptable";
+    R.energie.alloc = [Object.assign(withD("alloc", "Électricité du service"), { coutAn: "600000", base: "24000", total: "600000", cle: "nombre d'examens du service" })];
+    R.energie.origine = "estimation";
+    R.dechets.alloc = [Object.assign(withD("alloc", "Collecte et traitement des DASRI"), { coutAn: "240000", base: "24000", total: "600000", cle: "nombre d'examens du service" })];
+    R.dechets.origine = "contrat";
+    R.informatique.alloc = [Object.assign(withD("alloc", "LIS : licence + maintenance"), { coutAn: "400000", base: "24000", total: "600000", cle: "nombre d'examens du service" })];
+    R.informatique.origine = "contrat";
+    R.locaux.alloc = [Object.assign(withD("alloc", "Locaux : valeur locative + entretien"), { coutAn: "3000000", base: "24000", total: "600000", cle: "nombre d'examens du service" })];
+    R.locaux.origine = "estimation";
+    R.autresIndirects.na = true;
+    return f;
+  }
+
+  return {
+    RUBRIQUES, ORIGINES, DEFAULT_CTX, LEGACY_MAP,
+    num, filled, eac, annuityFactor, coutMinute,
+    emptyFiche, normalize, blankLine, compute, agreger, sensibilite, fromLegacy, mirrorLegacy, exampleFiche
+  };
+})();
+
+if (typeof module !== "undefined" && module.exports) module.exports = CostEngine;
+
+/* ---------- Persistence ---------- */
+const BioDB = (function () {
+  let state = load();
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(DB_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) { /* ignore corrupt storage */ }
+    const fresh = seedData();
+    persist(fresh);
+    return fresh;
+  }
+
+  function persist(s) {
+    try { localStorage.setItem(DB_KEY, JSON.stringify(s)); } catch (e) { /* storage full/unavailable */ }
+  }
+
+  function save() { persist(state); }
+
+  function resetDemo() {
+    state = seedData();
+    save();
+  }
+
+  function nextId(prefix, collection) {
+    let n = collection.length + 1;
+    let id = `${prefix}-${n}`;
+    while (collection.some(x => x.id === id)) { n++; id = `${prefix}-${n}`; }
+    return id;
+  }
+
+  function logAudit({ utilisateur, action, cible, ancienneValeur, nouvelleValeur, justification }) {
+    const now = new Date();
+    state.auditLog.unshift({
+      id: nextId("AUD", state.auditLog),
+      utilisateur: utilisateur || "Utilisateur inconnu",
+      date: now.toISOString().slice(0, 10),
+      heure: now.toTimeString().slice(0, 5),
+      action, cible,
+      ancienneValeur: ancienneValeur ?? "—",
+      nouvelleValeur: nouvelleValeur ?? "—",
+      justification: justification || ""
+    });
+  }
+
+  /* ---- Generic CRUD helpers ---- */
+  function list(collectionName) { return state[collectionName] || []; }
+  function get(collectionName, id) { return (state[collectionName] || []).find(x => x.id === id) || null; }
+
+  function create(collectionName, prefix, data, ctx) {
+    const col = state[collectionName];
+    const id = nextId(prefix, col);
+    const record = Object.assign({ id, statut: "BROUILLON", version: 1 }, data);
+    col.push(record);
+    logAudit({ utilisateur: ctx?.utilisateur, action: "CREATION", cible: `${collectionName}:${id}`, ancienneValeur: "—", nouvelleValeur: "Brouillon", justification: ctx?.justification });
+    save();
+    return record;
+  }
+
+  function update(collectionName, id, patch, ctx) {
+    const col = state[collectionName];
+    const idx = col.findIndex(x => x.id === id);
+    if (idx === -1) return null;
+    const before = Object.assign({}, col[idx]);
+    col[idx] = Object.assign({}, col[idx], patch, { version: (col[idx].version || 1) + 1 });
+    logAudit({
+      utilisateur: ctx?.utilisateur, action: "MODIFICATION", cible: `${collectionName}:${id}`,
+      ancienneValeur: ctx?.champLabel ? `${ctx.champLabel}: ${before[ctx.champKey]}` : JSON.stringify(before).slice(0, 60),
+      nouvelleValeur: ctx?.champLabel ? `${ctx.champLabel}: ${col[idx][ctx.champKey]}` : JSON.stringify(col[idx]).slice(0, 60),
+      justification: ctx?.justification
+    });
+    save();
+    return col[idx];
+  }
+
+  function setStatut(collectionName, id, statut, ctx) {
+    const record = get(collectionName, id);
+    if (!record) return null;
+    const before = record.statut;
+    record.statut = statut;
+    logAudit({ utilisateur: ctx?.utilisateur, action: "VALIDATION", cible: `${collectionName}:${id}`, ancienneValeur: STATUT_LABELS[before], nouvelleValeur: STATUT_LABELS[statut], justification: ctx?.justification });
+    save();
+    return record;
+  }
+
+  function remove(collectionName, id, ctx) {
+    const col = state[collectionName];
+    const idx = col.findIndex(x => x.id === id);
+    if (idx === -1) return false;
+    const [removed] = col.splice(idx, 1);
+    logAudit({ utilisateur: ctx?.utilisateur, action: "SUPPRESSION", cible: `${collectionName}:${id}`, ancienneValeur: removed.nom || removed.code || id, nouvelleValeur: "—", justification: ctx?.justification });
+    save();
+    return true;
+  }
+
+  /* ---- Domain helpers ---- */
+  function examCost(examId) {
+    const c = state.examCosts.find(x => x.examId === examId);
+    if (!c) return null;
+    const vs = variantesOf(c);
+    if (vs) {
+      const items = vs.map((v, i) => ({ label: v.label || `Variante ${i + 1}`, v, res: CostEngine.compute(v.fiche) }));
+      const g = CostEngine.agreger(items, c.modeMoyenne);
+      const first = items[0].res;
+      const multi = items.length > 1;
+      const detail = multi ? Object.fromEntries(CostEngine.RUBRIQUES.map(d => [d.key, { final: g.rubriques[d.key] || 0, etat: "moyenne", origine: "" }])) : first.rubriques;
+      return { direct: multi ? g.moyenne.direct : first.direct, indirect: multi ? g.moyenne.indirect : first.indirect,
+               complet: multi ? g.moyenne.complet : first.complet, devise: first.ctx.devise, raw: c, fiche: true, detail,
+               nbForces: items.reduce((s, x) => s + x.res.nbForces, 0), warnings: items.flatMap(x => x.res.warnings),
+               completude: first.completude, nbVariantes: items.length, agregat: g,
+               min: g.min ? g.min.complet : null, max: g.max ? g.max.complet : null,
+               minLabel: g.min ? g.min.label : "", maxLabel: g.max ? g.max.label : "",
+               variantes: items.map(x => ({ label: x.label, automate: x.v.automate || "", marque: x.v.marque || "", complet: x.res.complet, direct: x.res.direct, indirect: x.res.indirect, volume: x.res.ctx.volume })) };
+    }
+    const direct = c.reactifs + (c.forfaitConso || 0) + c.calibrateurs + c.cqi + c.consommables + c.prelevement + c.autresDirects;
+    const indirect = c.personnel + c.maintenance + c.amortissement + c.energie + c.dechets + c.informatique + c.locaux + c.autresIndirects;
+    return { direct, indirect, complet: direct + indirect, devise: c.devise, raw: c };
+  }
+
+  // Une fiche peut contenir plusieurs variantes (automate / marque). Ancien format : une seule fiche.
+  function variantesOf(c) { return c.variantes && c.variantes.length ? c.variantes : (c.fiche ? [{ label: "Standard", automate: "", marque: "", fiche: c.fiche }] : null); }
+
+  function costRecord(examId) { return state.examCosts.find(x => x.examId === examId) || null; }
+
+  // Enregistre les variantes (automate / marque) d'une fiche de coût : la version précédente est conservée, statut BROUILLON.
+  function saveCostSheet(examId, payload, opts) {
+    opts = opts || {};
+    const clone = o => JSON.parse(JSON.stringify(o));
+    const date = new Date().toISOString().slice(0, 10);
+    let rec = costRecord(examId);
+    const avant = rec ? examCost(examId) : null;
+    if (!rec) {
+      rec = { id: nextId("COST", state.examCosts), examId, version: 0, statut: "BROUILLON", historique: [] };
+      state.examCosts.push(rec);
+    } else {
+      rec.historique = rec.historique || [];
+      const snap = { version: rec.version, date: rec.dateModif || date, utilisateur: rec.modifiePar || "—", complet: avant.complet };
+      if (variantesOf(rec)) { snap.variantes = clone(variantesOf(rec)); snap.modeMoyenne = rec.modeMoyenne || "simple"; }
+      else { snap.legacy = {}; Object.values(CostEngine.LEGACY_MAP).forEach(k => { snap.legacy[k] = rec[k]; }); }
+      rec.historique.push(snap);
+    }
+    rec.variantes = clone(payload.variantes);
+    rec.modeMoyenne = payload.mode === "ponderee" ? "ponderee" : "simple";
+    delete rec.fiche;
+    rec.version = (rec.version || 0) + 1;
+    rec.statut = "BROUILLON";
+    rec.dateModif = date;
+    rec.modifiePar = opts.utilisateur || "Utilisateur inconnu";
+    const apres = examCost(examId);
+    CostEngine.RUBRIQUES.forEach(d => { rec[CostEngine.LEGACY_MAP[d.key]] = apres.detail[d.key].final; });
+    rec.devise = apres.devise;
+    const forces = [];
+    rec.variantes.forEach((v, i) => {
+      const r = CostEngine.compute(v.fiche);
+      CostEngine.RUBRIQUES.forEach(d => { if (r.rubriques[d.key].etat === "force") forces.push(`${v.label || "Variante " + (i + 1)} / ${d.label} (${r.rubriques[d.key].justif})`); });
+    });
+    const plage = apres.nbVariantes > 1 ? ` [${apres.nbVariantes} variantes, min ${apres.min.toFixed(2)} – max ${apres.max.toFixed(2)}]` : "";
+    logAudit({
+      utilisateur: opts.utilisateur,
+      action: avant ? "MODIFICATION" : "CREATION",
+      cible: `examCosts:${rec.id}`,
+      ancienneValeur: avant ? `Coût complet ${avant.complet.toFixed(2)} ${avant.devise}` : "—",
+      nouvelleValeur: `Coût complet moyen ${apres.complet.toFixed(2)} ${apres.devise}${plage}` + (forces.length ? ` — valeurs forcées : ${forces.join(" ; ")}` : ""),
+      justification: opts.justification
+    });
+    save();
+    return rec;
+  }
+
+  /* ---------- Fichier de données (export / import) ---------- */
+  const META_KEY = "biolab_meta_v1", BACKUP_KEY = "biolab_db_backup_v1", FORMAT = "BIO-ECONOMICS-LAB-DB";
+  const COLLECTIONS = ["sources", "exams", "examCosts", "tariffs", "pathologies", "pathwayExams", "users", "auditLog", "versions"];
+  const REQUIRED = ["sources", "exams", "examCosts", "tariffs", "pathologies", "pathwayExams"];
+  function hashOf(o) { const s = JSON.stringify(o); let h = 5381; for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return String(h); }
+  function readMeta() { try { return JSON.parse(localStorage.getItem(META_KEY)) || {}; } catch (e) { return {}; } }
+  function writeMeta(m) { try { localStorage.setItem(META_KEY, JSON.stringify(m)); } catch (e) { /* ignore */ } }
+  function fileStatus() {
+    const m = readMeta(), h = hashOf(state);
+    if (m.savedHash === undefined) { m.savedHash = h; writeMeta(m); }
+    let hasBackup = false; try { hasBackup = !!localStorage.getItem(BACKUP_KEY); } catch (e) { /* ignore */ }
+    return { dirty: m.savedHash !== h, lastFileSave: m.lastFileSave || null, lastFileName: m.lastFileName || "", hasBackup };
+  }
+  function markFileSaved(name) { writeMeta({ savedHash: hashOf(state), lastFileSave: new Date().toISOString(), lastFileName: name || "" }); }
+  function exportDb(ctx) {
+    logAudit({ utilisateur: ctx && ctx.utilisateur, action: "EXPORT", cible: "base", ancienneValeur: "—", nouvelleValeur: "Fichier de données enregistré", justification: "Sauvegarde complète" });
+    save();
+    return { format: FORMAT, appVersion: APP_VERSION, exportedAt: new Date().toISOString(), exportedBy: (ctx && ctx.utilisateur) || "", demo: true, data: JSON.parse(JSON.stringify(state)) };
+  }
+  // Analyse un fichier sans rien modifier. Neutralise <, > et " dans les textes (affichage HTML de l'application).
+  function parseDbFile(text) {
+    let obj;
+    try { obj = JSON.parse(text); } catch (e) { return { ok: false, error: "Ce fichier n'est pas un JSON valide." }; }
+    const payload = obj && obj.data && typeof obj.data === "object" ? obj : { data: obj };
+    const meta = { exportedAt: payload.exportedAt, exportedBy: payload.exportedBy, appVersion: payload.appVersion };
+    if (obj && obj.format && obj.format !== FORMAT) return { ok: false, error: `Format inconnu (« ${String(obj.format).slice(0, 40)} »).` };
+    const d = payload.data;
+    if (!d || typeof d !== "object" || Array.isArray(d)) return { ok: false, error: "Structure de données absente." };
+    for (const k of REQUIRED) if (!Array.isArray(d[k])) return { ok: false, error: `Collection « ${k} » absente ou invalide : ce n'est pas un fichier BIO-ECONOMICS LAB.` };
+    let nettoyes = 0;
+    const clean = v => {
+      if (typeof v === "string") { const c = v.replace(/[<>]/g, "").replace(/"/g, "'"); if (c !== v) nettoyes++; return c; }
+      if (Array.isArray(v)) return v.map(clean);
+      if (v && typeof v === "object") { const o = {}; Object.keys(v).forEach(k => { if (k !== "__proto__" && k !== "constructor" && k !== "prototype") o[k] = clean(v[k]); }); return o; }
+      return v;
+    };
+    const data = {};
+    for (const k of COLLECTIONS) {
+      const arr = Array.isArray(d[k]) ? d[k] : [];
+      const ids = new Set();
+      for (const r of arr) {
+        if (!r || typeof r !== "object" || typeof r.id !== "string" || !r.id) return { ok: false, error: `Collection « ${k} » : enregistrement sans identifiant.` };
+        if (ids.has(r.id)) return { ok: false, error: `Collection « ${k} » : identifiant en double (${r.id}).` };
+        ids.add(r.id);
+      }
+      data[k] = clean(arr);
+    }
+    const warnings = [];
+    const exIds = new Set(data.exams.map(x => x.id)), paIds = new Set(data.pathologies.map(x => x.id));
+    const orph = data.pathwayExams.filter(l => !exIds.has(l.examId) || !paIds.has(l.pathologieId)).length;
+    if (orph) warnings.push(`${orph} lien(s) de parcours pointent vers un examen ou une pathologie absent(e).`);
+    const orphC = data.examCosts.filter(c => !exIds.has(c.examId)).length + data.tariffs.filter(c => !exIds.has(c.examId)).length;
+    if (orphC) warnings.push(`${orphC} coût(s)/tarif(s) pointent vers un examen absent.`);
+    if (nettoyes) warnings.push(`${nettoyes} texte(s) contenaient des caractères < > ou « " » : ils ont été neutralisés par sécurité.`);
+    if (meta.appVersion && meta.appVersion !== APP_VERSION) warnings.push(`Fichier créé avec la version ${meta.appVersion} (courante : ${APP_VERSION}).`);
+    const summary = { actuel: {}, fichier: {} };
+    COLLECTIONS.forEach(k => { summary.actuel[k] = (state[k] || []).length; summary.fichier[k] = data[k].length; });
+    return { ok: true, payload: { data }, meta, summary, warnings };
+  }
+  function applyImport(payload, ctx) {
+    try { localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+    state = payload.data;
+    logAudit({ utilisateur: ctx && ctx.utilisateur, action: "IMPORT", cible: "base", ancienneValeur: "Base précédente", nouvelleValeur: `Fichier ${((ctx && ctx.fichier) || "").slice(0, 60)}`, justification: "Ouverture d'un fichier de données" });
+    save();
+    markFileSaved((ctx && ctx.fichier) || "");
+    return true;
+  }
+  function restoreBackup(ctx) {
+    let raw = null; try { raw = localStorage.getItem(BACKUP_KEY); } catch (e) { /* ignore */ }
+    if (!raw) return false;
+    try { state = JSON.parse(raw); } catch (e) { return false; }
+    logAudit({ utilisateur: ctx && ctx.utilisateur, action: "RESTAURATION", cible: "base", ancienneValeur: "Base importée", nouvelleValeur: "Base antérieure à l'import", justification: "Annulation de la dernière ouverture de fichier" });
+    save();
+    try { localStorage.removeItem(BACKUP_KEY); } catch (e) { /* ignore */ }
+    return true;
+  }
+
+  function currentTariff(examId, atDate) {
+    const d = atDate || new Date().toISOString().slice(0, 10);
+    const rows = state.tariffs.filter(t => t.examId === examId && t.dateDebut <= d && (!t.dateFin || t.dateFin >= d));
+    if (!rows.length) return null;
+    return rows.sort((a, b) => b.version - a.version)[0];
+  }
+
+  function tariffHistory(examId) {
+    return state.tariffs.filter(t => t.examId === examId).sort((a, b) => a.version - b.version);
+  }
+
+  function pathwaysForPathology(pathologieId) {
+    return state.pathwayExams.filter(p => p.pathologieId === pathologieId);
+  }
+
+  function pathologiesForExam(examId) {
+    const rows = state.pathwayExams.filter(p => p.examId === examId);
+    const ids = [...new Set(rows.map(r => r.pathologieId))];
+    return ids.map(id => get("pathologies", id)).filter(Boolean);
+  }
+
+  // fréquence textuelle -> occurrences par an (heuristique DEMO, affichée comme telle)
+  function frequenceParAn(freqText) {
+    const t = (freqText || "").toLowerCase();
+    if (t.includes("mois")) {
+      const m = t.match(/(\d+)/);
+      const n = m ? parseInt(m[1], 10) : 1;
+      if (t.includes("tous les")) return Math.round(12 / n);
+      return n;
+    }
+    if (t.includes("3 à 6 mois")) return 3;
+    if (t.includes("1 à 2x")) return 1.5;
+    if (t.includes("an")) {
+      const m = t.match(/(\d+)x/);
+      return m ? parseInt(m[1], 10) : 1;
+    }
+    if (t.includes("ponctuelle") || t.includes("inclusion") || t.includes("2 dosages")) return 1;
+    return 1;
+  }
+
+  // Fréquence annuelle : valeur saisie si présente, sinon interprétation (heuristique DEMO) du texte
+  function occurrencesAn(p) {
+    const v = p.occurrencesAn;
+    if (v !== undefined && v !== null && v !== "" && isFinite(Number(v)) && Number(v) >= 0) return Number(v);
+    return frequenceParAn(p.frequence);
+  }
+
+  function calculerCout({ pathologieId, phasesIncluses, dureeAns, nbPatients }) {
+    const pw = pathwaysForPathology(pathologieId).filter(p => !phasesIncluses || phasesIncluses.includes(p.phase));
+    const details = pw.map(p => {
+      const exam = get("exams", p.examId);
+      const cost = examCost(p.examId);
+      const tariff = currentTariff(p.examId);
+      const freqAn = occurrencesAn(p);
+      const coutUnitaire = cost ? cost.complet : 0;
+      const coutAnnuelUnitaire = coutUnitaire * freqAn;
+      return {
+        exam, phase: p.phase, frequence: p.frequence, freqAn,
+        coutUnitaire, coutAnnuelParPatient: coutAnnuelUnitaire,
+        tarifUnitaire: tariff ? tariff.montant : null
+      };
+    });
+    const coutAnnuelParPatient = details.reduce((s, d) => s + d.coutAnnuelParPatient, 0);
+    const n = nbPatients && nbPatients > 0 ? nbPatients : 1;
+    const duree = dureeAns && dureeAns > 0 ? dureeAns : 1;
+    return {
+      details,
+      nbExamens: details.length,
+      coutAnnuelParPatient,
+      coutSurDureeParPatient: coutAnnuelParPatient * duree,
+      coutAnnuelCohorte: coutAnnuelParPatient * n,
+      coutSurDureeCohorte: coutAnnuelParPatient * duree * n,
+      dureeAns: duree,
+      nbPatients: n
+    };
+  }
+
+  function qualityScore(entity) {
+    // Indicateur de qualité de la DONNÉE (pas une preuve clinique)
+    let score = 0;
+    let max = 5;
+    if (entity.source) score++;
+    if (entity.statut === "PUBLIEE" || entity.statut === "VALIDEE") score++;
+    if (entity.dateModif || entity.dateValidation) score++;
+    if (entity.version && entity.version > 1) score++;
+    if (entity.nom || entity.code) score++;
+    return Math.round((score / max) * 100);
+  }
+
+  function alerts() {
+    const list = [];
+    const today = new Date().toISOString().slice(0, 10);
+    state.exams.forEach(e => {
+      const t = currentTariff(e.id);
+      if (!t) list.push({ type: "Tarif manquant/expiré", detail: `${e.nom} (${e.code}) n'a pas de tarif en vigueur.` });
+      const c = state.examCosts.find(x => x.examId === e.id);
+      if (!c) list.push({ type: "Coût manquant", detail: `${e.nom} (${e.code}) n'a pas de fiche de coût.` });
+      if (c && variantesOf(c)) {
+        variantesOf(c).forEach((v, i) => {
+          const r = CostEngine.compute(v.fiche), nom = `${e.nom} — ${v.label || "variante " + (i + 1)}`;
+          if (r.completude.renseignes < r.completude.total) list.push({ type: "Fiche de coût incomplète", detail: `${nom} : ${r.completude.renseignes}/${r.completude.total} rubriques renseignées.` });
+          if (r.nbForces > 0 && c.statut !== "VALIDEE" && c.statut !== "PUBLIEE") list.push({ type: "Valeurs forcées à valider", detail: `${nom} : ${r.nbForces} rubrique(s) saisie(s) manuellement.` });
+        });
+      }
+      if (e.statut === "ARCHIVEE") {
+        state.pathwayExams.filter(p => p.examId === e.id).forEach(() => {
+          list.push({ type: "Examen inactif utilisé", detail: `${e.nom} est archivé mais référencé dans un parcours.` });
+        });
+      }
+    });
+    state.pathologies.forEach(p => {
+      if (p.statut !== "ARCHIVEE" && !state.pathwayExams.some(x => x.pathologieId === p.id)) list.push({ type: "Parcours vide", detail: `${p.nom} n'a aucun examen relié.` });
+    });
+    state.sources.forEach(s => {
+      if (s.annee && (2026 - s.annee) > 3) list.push({ type: "Source ancienne", detail: `${s.titre} (${s.annee})` });
+    });
+    return list;
+  }
+
+  return {
+    APP_VERSION, STATUTS, STATUT_LABELS, ROLES, PHASES, PHASE_LABELS,
+    list, get, create, update, setStatut, remove,
+    examCost, costRecord, saveCostSheet, currentTariff, tariffHistory,
+    pathwaysForPathology, pathologiesForExam,
+    calculerCout, occurrencesAn, qualityScore, alerts,
+    resetDemo, logAudit, fileStatus, markFileSaved, exportDb, parseDbFile, applyImport, restoreBackup,
+    _state: () => state
+  };
+})();
+
+</script>
+<script>
+/* ============================================================
+   BIO-ECONOMICS LAB — logique applicative (fichier unique)
+   Espace utilisateur + Espace administration
+   ============================================================ */
+
+const fmt = n => (n === null || n === undefined) ? "—" : Number(n).toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+const money = (n, d = "DZD") => (n === null || n === undefined) ? "—" : `${fmt(n)} ${d}`;
+const badge = statut => `<span class="badge badge-${statut}">${BioDB.STATUT_LABELS[statut] || statut}</span>`;
+const qbar = score => `<span class="qscore-bar"><span class="qscore-fill" style="width:${score}%"></span></span> <span class="muted" style="font-size:0.78rem;">${score}%</span>`;
+
+/* ---------- Navigation unifiée (deux espaces, un seul document) ---------- */
+const VIEW_TITLES = {
+  dashboard: "Accueil", exams: "Examens biologiques", "exam-detail": "Fiche examen",
+  pathologies: "Pathologies", "pathology-detail": "Fiche pathologie",
+  calculator: "Calculateur pharmaco-économique", comparator: "Comparateur de scénarios", sources: "Sources",
+  "admin-dashboard": "Administration — Dashboard", "admin-exams": "Administration — Examens",
+  "admin-pathologies": "Administration — Pathologies", "admin-costs": "Administration — Coûts & tarifs",
+  "admin-sources": "Administration — Sources", "admin-validation": "Administration — Validation des données",
+  "admin-import": "Administration — Import / Export", "admin-audit": "Administration — Journal d'audit",
+  "admin-users": "Administration — Utilisateurs", "admin-versions": "Administration — Versions de la base",
+  "admin-costsheet": "Administration — Fiche de coût",
+  "admin-pathology": "Administration — Configuration d'une pathologie"
+};
+
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  const target = document.getElementById(`view-${name}`);
+  if (target) target.classList.add("active");
+  document.querySelectorAll(".nav-link[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  document.getElementById("topbar-title").textContent = VIEW_TITLES[name] || name;
+  if (name.indexOf("admin") === 0) renderAdminAll();
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("click", e => {
+  const navBtn = e.target.closest("[data-view]");
+  if (navBtn) showView(navBtn.dataset.view);
+});
+
+function switchSpace(space) {
+  document.getElementById("nav-user").style.display = space === "user" ? "block" : "none";
+  document.getElementById("nav-admin").style.display = space === "admin" ? "block" : "none";
+  document.getElementById("tab-user").classList.toggle("active", space === "user");
+  document.getElementById("tab-admin").classList.toggle("active", space === "admin");
+  showView(space === "user" ? "dashboard" : "admin-dashboard");
+}
+document.getElementById("tab-user").addEventListener("click", () => switchSpace("user"));
+document.getElementById("tab-admin").addEventListener("click", () => switchSpace("admin"));
+
+/* ============================================================
+   ESPACE UTILISATEUR
+   ============================================================ */
+/* ---------- Dashboard ---------- */
+function renderDashboard() {
+  const cards = [
+    { view: "exams", title: "EXAMENS BIOLOGIQUES", text: "Rechercher un examen et consulter son coût." },
+    { view: "pathologies", title: "PATHOLOGIES", text: "Explorer les parcours diagnostiques et de surveillance." },
+    { view: "calculator", title: "CALCULATEUR", text: "Calculer le coût biologique d'une prise en charge." },
+    { view: "comparator", title: "PHARMACO-ECONOMICS", text: "Construire un scénario utilisable dans une étude pharmaco-économique." }
+  ];
+  document.getElementById("home-cards").innerHTML = cards.map(c => `
+    <button class="nav-card" data-view="${c.view}">
+      <h3>${c.title}</h3>
+      <p>${c.text}</p>
+    </button>`).join("");
+}
+
+/* ---------- Exams list ---------- */
+function renderExams(filterText = "") {
+  const q = filterText.trim().toLowerCase();
+  const rows = BioDB.list("exams").filter(e =>
+    !q || e.nom.toLowerCase().includes(q) || e.code.toLowerCase().includes(q) || e.discipline.toLowerCase().includes(q)
+  );
+  document.getElementById("exams-table-body").innerHTML = rows.map(e => {
+    const cost = BioDB.examCost(e.id);
+    const tariff = BioDB.currentTariff(e.id);
+    return `<tr class="row-link" data-exam="${e.id}" style="cursor:pointer;">
+      <td class="mono">${e.code}</td>
+      <td>${e.nom}</td>
+      <td>${e.discipline}</td>
+      <td>${cost ? money(cost.complet, cost.devise) : "—"}</td>
+      <td>${tariff ? money(tariff.montant, tariff.devise) : '<span class="badge badge-A_VALIDER">Non défini</span>'}</td>
+      <td>${badge(e.statut)}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="6"><div class="empty-state">Aucun examen ne correspond à la recherche.</div></td></tr>`;
+
+  document.querySelectorAll("#exams-table-body .row-link").forEach(tr => {
+    tr.addEventListener("click", () => openExamDetail(tr.dataset.exam));
+  });
+}
+document.getElementById("exam-search").addEventListener("input", e => renderExams(e.target.value));
+
+function openExamDetail(examId) {
+  const e = BioDB.get("exams", examId);
+  if (!e) return;
+  const cost = BioDB.examCost(examId);
+  const tariff = BioDB.currentTariff(examId);
+  const history = BioDB.tariffHistory(examId);
+  const pathos = BioDB.pathologiesForExam(examId);
+  const source = BioDB.get("sources", (BioDB.list("pathwayExams").find(p => p.examId === examId) || {}).source);
+
+  document.getElementById("exam-detail-content").innerHTML = `
+    <div class="hero-card" style="padding:22px 24px;">
+      <div class="eyebrow">${e.discipline} · ${e.sousDiscipline}</div>
+      <h1>${e.nom}</h1>
+      <p>Code <span class="mono">${e.code}</span> · Synonymes : ${e.synonymes || "—"} ${badge(e.statut)}</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Informations générales</h3>
+        <dl class="detail-grid">
+          <dt>Matrice</dt><dd>${e.matrice}</dd>
+          <dt>Prélèvement</dt><dd>${e.prelevement}</dd>
+          <dt>Méthode</dt><dd>${e.methode}</dd>
+          <dt>Automate</dt><dd>${e.automate}</dd>
+          <dt>Unité</dt><dd>${e.unite}</dd>
+          <dt>Délai de rendu</dt><dd>${e.delai}</dd>
+          <dt>Examen d'urgence</dt><dd>${e.urgence ? "Oui" : "Non"}</dd>
+          <dt>Qualité de la donnée</dt><dd>${qbar(BioDB.qualityScore(e))}</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h3>Coûts</h3>
+        ${cost ? `
+        <dl class="detail-grid">
+          <dt>Coûts directs</dt><dd>${money(cost.direct, cost.devise)}</dd>
+          <dt>Coûts indirects</dt><dd>${money(cost.indirect, cost.devise)}</dd>
+          <dt>Coût complet</dt><dd><strong>${money(cost.complet, cost.devise)}</strong></dd>
+        </dl>
+        ${cost.detail ? `<table class="cs-t" style="margin-top:10px;"><thead><tr><th>Rubrique</th><th>Valeur</th><th>Mode</th><th>Origine</th></tr></thead><tbody>${CostEngine.RUBRIQUES.map(d => { const r = cost.detail[d.key]; const og = (CostEngine.ORIGINES.find(o => o[0] === r.origine) || [])[1] || "—"; return `<tr><td>${d.label}</td><td>${money(r.final, cost.devise)}</td><td>${{ calcule: "Calculé", force: "Saisi manuellement", na: "Sans objet", vide: "Non renseigné", bloque: "Volume requis", moyenne: "Moyenne des variantes", inclus: "Inclus dans la rubrique globale" }[r.etat]}</td><td>${r.origine === "estimation" ? "Estimation interne — non officielle" : (r.origine ? og : "—")}</td></tr>`; }).join("")}</tbody></table>` : ""}
+        ${cost.nbVariantes > 1 ? `<h3 style="margin-top:14px;">Variantes (automates / marques)</h3><dl class="detail-grid"><dt>Coût minimum</dt><dd>${money(cost.min, cost.devise)} <span class="muted">— ${cost.minLabel}</span></dd><dt>Coût maximum</dt><dd>${money(cost.max, cost.devise)} <span class="muted">— ${cost.maxLabel}</span></dd><dt>Mode de moyenne</dt><dd>${cost.agregat.modeEffectif === "ponderee" ? "Pondérée par le volume" : "Simple"}</dd></dl><table class="cs-t"><thead><tr><th>Variante</th><th>Automate</th><th>Marque</th><th>Coût complet</th></tr></thead><tbody>${cost.variantes.map(v => `<tr><td>${v.label}</td><td>${v.automate || "—"}</td><td>${v.marque || "—"}</td><td>${money(v.complet, cost.devise)}</td></tr>`).join("")}</tbody></table>` : ""}` : `<p class="muted">Aucune donnée de coût.</p>`}
+        <hr class="divider">
+        <h3>Tarifs</h3>
+        <p>Tarif en vigueur : <strong>${tariff ? money(tariff.montant, tariff.devise) : "—"}</strong> ${tariff ? badge(tariff.statut) : ""}</p>
+        <table>
+          <thead><tr><th>Version</th><th>Montant</th><th>Début</th><th>Fin</th><th>Statut</th></tr></thead>
+          <tbody>
+          ${history.map(t => `<tr><td>v${t.version}</td><td>${money(t.montant, t.devise)}</td><td>${t.dateDebut}</td><td>${t.dateFin || "—"}</td><td>${badge(t.statut)}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3>Utilisation (pathologies associées)</h3>
+      ${pathos.length ? `<ul>${pathos.map(p => `<li><a data-view="pathology-detail" data-open-path="${p.id}">${p.nom}</a></li>`).join("")}</ul>` : `<p class="muted">Aucune pathologie associée dans le référentiel démo.</p>`}
+    </div>
+    <div class="card" style="margin-top:16px;">
+      <h3>Sources</h3>
+      <p>${source ? `${source.titre} — ${source.organisme}, ${source.annee}` : "Non renseigné."}</p>
+    </div>
+  `;
+  document.querySelectorAll("#exam-detail-content [data-open-path]").forEach(a => {
+    a.addEventListener("click", ev => { ev.preventDefault(); openPathologyDetail(a.dataset.openPath); });
+  });
+  showView("exam-detail");
+}
+
+/* ---------- Pathologies ---------- */
+function renderPathologies() {
+  const rows = BioDB.list("pathologies");
+  document.getElementById("pathologies-grid").innerHTML = rows.map(p => `
+    <button class="nav-card" data-open-path="${p.id}">
+      <div style="margin-bottom:6px;">${badge(p.statut)}</div>
+      <h3>${p.nom}</h3>
+      <p>${p.categorie} · ${p.specialite}</p>
+    </button>`).join("");
+  document.querySelectorAll("#pathologies-grid [data-open-path]").forEach(b => {
+    b.addEventListener("click", () => openPathologyDetail(b.dataset.openPath));
+  });
+}
+
+function openPathologyDetail(pathId) {
+  const p = BioDB.get("pathologies", pathId);
+  if (!p) return;
+  const pw = BioDB.pathwaysForPathology(pathId);
+  const byPhase = {};
+  BioDB.PHASES.forEach(ph => byPhase[ph] = pw.filter(x => x.phase === ph));
+
+  const scenarioBase = BioDB.calculerCout({ pathologieId: pathId, dureeAns: 1, nbPatients: 1 });
+  const scenario5 = BioDB.calculerCout({ pathologieId: pathId, dureeAns: 5, nbPatients: 1 });
+
+  document.getElementById("pathology-detail-content").innerHTML = `
+    <div class="hero-card" style="padding:22px 24px;">
+      <div class="eyebrow">${p.categorie} · ${p.specialite}</div>
+      <h1>${p.nom}</h1>
+      <p>${p.description} ${badge(p.statut)}</p>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:18px;">
+      <div class="card stat-card"><div class="stat-num">${scenarioBase.nbExamens}</div><div class="stat-label">Examens dans le parcours</div></div>
+      <div class="card stat-card"><div class="stat-num">${money(scenarioBase.coutAnnuelParPatient)}</div><div class="stat-label">Coût annuel / patient</div></div>
+      <div class="card stat-card"><div class="stat-num">${money(scenario5.coutSurDureeParPatient)}</div><div class="stat-label">Coût cumulé 5 ans / patient</div></div>
+      <div class="card stat-card"><div class="stat-num">${qbar(BioDB.qualityScore(p))}</div><div class="stat-label">Qualité de la donnée</div></div>
+    </div>
+
+    ${BioDB.PHASES.map(ph => byPhase[ph].length ? `
+      <div class="card" style="margin-bottom:14px;">
+        <h3><span class="badge badge-phase">${BioDB.PHASE_LABELS[ph]}</span></h3>
+        <div class="table-wrap" style="border:none;">
+          <table>
+            <thead><tr><th>Examen</th><th>Indication</th><th>Fréquence</th><th>Niveau de recommandation</th><th>Statut</th></tr></thead>
+            <tbody>
+            ${byPhase[ph].map(x => {
+              const e = BioDB.get("exams", x.examId);
+              return `<tr><td>${e ? e.nom : x.examId}</td><td>${x.indication}</td><td>${x.frequence}</td><td>${x.niveauRecommandation}</td><td>${badge(x.statut)}</td></tr>`;
+            }).join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>` : "").join("")}
+
+    <div class="card">
+      <h3>Sources</h3>
+      ${(() => { const s = BioDB.get("sources", p.source); return s ? `<p>${s.titre} — ${s.organisme}, ${s.annee} ${badge(s.statut)}</p>` : `<p class="muted">Non renseigné.</p>`; })()}
+    </div>
+  `;
+  showView("pathology-detail");
+}
+
+/* ---------- Calculator ---------- */
+function populatePathologySelects() {
+  const opts = BioDB.list("pathologies").map(p => `<option value="${p.id}">${p.nom}</option>`).join("");
+  ["calc-pathologie", "comp-a-path", "comp-b-path"].forEach(id => document.getElementById(id).innerHTML = opts);
+}
+
+function phaseCheckboxes(containerId, prefix) {
+  document.getElementById(containerId).innerHTML = BioDB.PHASES.map(ph => `
+    <label style="display:flex;align-items:center;gap:6px;font-size:0.83rem;font-weight:400;color:var(--ink-soft);margin-bottom:4px;">
+      <input type="checkbox" class="${prefix}-phase" value="${ph}" checked> ${BioDB.PHASE_LABELS[ph]}
+    </label>`).join("");
+}
+
+document.getElementById("calc-horizon").addEventListener("change", e => {
+  document.getElementById("calc-custom-wrap").style.display = e.target.value === "custom" ? "block" : "none";
+});
+
+document.getElementById("calc-run").addEventListener("click", () => {
+  const pathologieId = document.getElementById("calc-pathologie").value;
+  const phases = [...document.querySelectorAll(".calc-phase:checked")].map(c => c.value);
+  const horizonSel = document.getElementById("calc-horizon").value;
+  const dureeAns = horizonSel === "custom" ? parseFloat(document.getElementById("calc-custom-duree").value || "1") : parseFloat(horizonSel);
+  const nbPatients = parseInt(document.getElementById("calc-patients").value || "1", 10);
+  const perspective = document.getElementById("calc-perspective").value;
+
+  const r = BioDB.calculerCout({ pathologieId, phasesIncluses: phases, dureeAns, nbPatients });
+  const p = BioDB.get("pathologies", pathologieId);
+
+  document.getElementById("calc-result").innerHTML = `
+    <h3>${p.nom} — résultat du scénario</h3>
+    <p class="muted">Perspective : ${perspective} · Horizon : ${dureeAns} an(s) · Population : ${nbPatients} patient(s)</p>
+    <div class="grid grid-2" style="margin-bottom:14px;">
+      <div><div class="stat-num" style="font-size:1.3rem;">${money(r.coutAnnuelParPatient)}</div><div class="stat-label">Coût annuel / patient</div></div>
+      <div><div class="stat-num" style="font-size:1.3rem;">${money(r.coutSurDureeParPatient)}</div><div class="stat-label">Coût sur ${r.dureeAns} an(s) / patient</div></div>
+      <div><div class="stat-num" style="font-size:1.3rem;">${money(r.coutAnnuelCohorte)}</div><div class="stat-label">Coût annuel — cohorte</div></div>
+      <div><div class="stat-num" style="font-size:1.3rem;">${money(r.coutSurDureeCohorte)}</div><div class="stat-label">Coût sur ${r.dureeAns} an(s) — cohorte</div></div>
+    </div>
+    <div class="table-wrap" style="border:none;">
+      <table>
+        <thead><tr><th>Examen</th><th>Phase</th><th>Fréquence</th><th>Coût unitaire</th><th>Coût annuel/patient</th></tr></thead>
+        <tbody>${r.details.map(d => `<tr><td>${d.exam ? d.exam.nom : "—"}</td><td>${BioDB.PHASE_LABELS[d.phase]}</td><td>${d.frequence}</td><td>${money(d.coutUnitaire)}</td><td>${money(d.coutAnnuelParPatient)}</td></tr>`).join("")}</tbody>
+      </table>
+    </div>
+  `;
+});
+
+/* ---------- Comparator ---------- */
+function renderComparatorScenario(prefix) {
+  const pathologieId = document.getElementById(`comp-${prefix}-path`).value;
+  const phases = [...document.querySelectorAll(`.comp-${prefix}-phase:checked`)].map(c => c.value);
+  const duree = parseFloat(document.getElementById("comp-duree").value || "5");
+  const nbPatients = parseInt(document.getElementById("comp-patients").value || "1", 10);
+  return { r: BioDB.calculerCout({ pathologieId, phasesIncluses: phases, dureeAns: duree, nbPatients }), pathologieId, phases, duree, nbPatients };
+}
+
+document.getElementById("comp-run").addEventListener("click", () => {
+  const a = renderComparatorScenario("a");
+  const b = renderComparatorScenario("b");
+  const pa = BioDB.get("pathologies", a.pathologieId);
+  const pb = BioDB.get("pathologies", b.pathologieId);
+
+  const row = (label, av, bv) => `<tr><td>${label}</td><td><strong>${av}</strong></td><td><strong>${bv}</strong></td></tr>`;
+
+  document.getElementById("comp-result").innerHTML = `
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Indicateur</th><th>Stratégie A — ${pa.nom}</th><th>Stratégie B — ${pb.nom}</th></tr></thead>
+        <tbody>
+          ${row("Nombre d'examens", a.r.nbExamens, b.r.nbExamens)}
+          ${row("Coût / patient / an", money(a.r.coutAnnuelParPatient), money(b.r.coutAnnuelParPatient))}
+          ${row(`Coût / patient sur ${a.duree} an(s)`, money(a.r.coutSurDureeParPatient), money(b.r.coutSurDureeParPatient))}
+          ${row("Coût annuel — cohorte", money(a.r.coutAnnuelCohorte), money(b.r.coutAnnuelCohorte))}
+          ${row(`Coût cohorte sur ${a.duree} an(s)`, money(a.r.coutSurDureeCohorte), money(b.r.coutSurDureeCohorte))}
+        </tbody>
+      </table>
+    </div>
+    <p class="field-hint" style="margin-top:10px;">Données présentées à titre descriptif — la plateforme ne qualifie pas automatiquement une stratégie de préférable à l'autre.</p>
+  `;
+});
+
+/* ---------- Sources ---------- */
+function renderSources() {
+  document.getElementById("sources-table-body").innerHTML = BioDB.list("sources").map(s => `
+    <tr><td>${s.titre}</td><td>${s.type.replace(/_/g, " ")}</td><td>${s.organisme}</td><td>${s.annee}</td><td>${badge(s.statut)}</td></tr>
+  `).join("");
+}
+
+function initUserSpace() {
+  renderDashboard();
+  renderExams();
+  renderPathologies();
+  populatePathologySelects();
+  phaseCheckboxes("calc-phases", "calc");
+  phaseCheckboxes("comp-a-phases", "comp-a");
+  phaseCheckboxes("comp-b-phases", "comp-b");
+  renderSources();
+}
+
+
+/* ============================================================
+   ESPACE ADMINISTRATION
+   ============================================================ */
+let currentUser = { nom: "Admin Démo", role: "ADMINISTRATEUR" };
+
+/* ---------- Role selector (simule la session) ---------- */
+function initRoleSelect() {
+  const sel = document.getElementById("role-select");
+  sel.innerHTML = BioDB.ROLES.map(r => `<option value="${r}">${r.replace(/_/g, " ")}</option>`).join("");
+  sel.value = currentUser.role;
+  sel.addEventListener("change", () => {
+    currentUser.role = sel.value;
+    const u = BioDB.list("users").find(u => u.role === sel.value);
+    currentUser.nom = u ? u.nom : `${sel.value} (démo)`;
+  });
+}
+
+/* ---------- Modal ---------- */
+function openModal(title, bodyHtml, onSubmit) {
+  const root = document.getElementById("modal-root");
+  root.innerHTML = `
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div class="modal">
+        <div class="modal-head"><h3>${title}</h3><button class="modal-close" id="modal-close">&times;</button></div>
+        <form id="modal-form">${bodyHtml}</form>
+      </div>
+    </div>`;
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  document.getElementById("modal-backdrop").addEventListener("click", e => { if (e.target.id === "modal-backdrop") closeModal(); });
+  document.getElementById("modal-form").addEventListener("submit", e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(e.target).entries());
+    onSubmit(data);
+    closeModal();
+  });
+}
+function closeModal() { document.getElementById("modal-root").innerHTML = ""; }
+
+/* ---------- Dashboard ---------- */
+function renderDashboardAdmin() {
+  const exams = BioDB.list("exams"), paths = BioDB.list("pathologies");
+  const validated = [...exams, ...paths].filter(x => x.statut === "PUBLIEE" || x.statut === "VALIDEE").length;
+  const pending = [...exams, ...paths].filter(x => x.statut === "A_VALIDER" || x.statut === "A_VERIFIER" || x.statut === "BROUILLON").length;
+
+  document.getElementById("admin-stats").innerHTML = `
+    <div class="card stat-card"><div class="stat-num">${exams.length}</div><div class="stat-label">Examens</div></div>
+    <div class="card stat-card"><div class="stat-num">${paths.length}</div><div class="stat-label">Pathologies</div></div>
+    <div class="card stat-card"><div class="stat-num">${validated}</div><div class="stat-label">Données validées / publiées</div></div>
+    <div class="card stat-card"><div class="stat-num">${pending}</div><div class="stat-label">Données en attente</div></div>
+  `;
+
+  const alerts = BioDB.alerts();
+  document.getElementById("admin-alerts").innerHTML = alerts.length
+    ? alerts.slice(0, 8).map(a => `<div class="alert-row"><span class="alert-type">${a.type}</span><span>${a.detail}</span></div>`).join("")
+    : `<p class="muted">Aucune alerte.</p>`;
+
+  const recent = BioDB.list("auditLog").slice(0, 6);
+  document.getElementById("admin-recent").innerHTML = recent.length
+    ? recent.map(a => `<div class="alert-row"><span class="alert-type">${a.action}</span><span>${a.cible} — ${a.utilisateur} (${a.date})</span></div>`).join("")
+    : `<p class="muted">Aucune modification récente.</p>`;
+}
+
+/* ---------- Exams CRUD ---------- */
+function renderAdminExams() {
+  document.getElementById("admin-exams-body").innerHTML = BioDB.list("exams").map(e => {
+    const cost = BioDB.examCost(e.id);
+    return `<tr>
+      <td class="mono">${e.code}</td><td>${e.nom}</td><td>${e.discipline}</td>
+      <td>${cost ? money(cost.complet, cost.devise) : "—"}</td>
+      <td>${badge(e.statut)}</td><td>${qbar(BioDB.qualityScore(e))}</td>
+      <td><button class="btn btn-sm" data-edit-exam="${e.id}">Modifier</button>
+          <button class="btn btn-sm btn-danger" data-del-exam="${e.id}">Supprimer</button></td>
+    </tr>`;
+  }).join("");
+
+  document.querySelectorAll("[data-edit-exam]").forEach(b => b.addEventListener("click", () => examForm(b.dataset.editExam)));
+  document.querySelectorAll("[data-del-exam]").forEach(b => b.addEventListener("click", () => {
+    if (confirm("Supprimer cet examen ?")) { BioDB.remove("exams", b.dataset.delExam, { utilisateur: currentUser.nom, justification: "Suppression manuelle (démo)" }); renderAdminAll(); }
+  }));
+}
+document.getElementById("btn-add-exam").addEventListener("click", () => examForm(null));
+
+function examForm(examId) {
+  const e = examId ? BioDB.get("exams", examId) : {};
+  const disciplines = ["Biochimie", "Hématologie", "Hémostase", "Immunologie", "Microbiologie", "Parasitologie", "Virologie", "Toxicologie", "Immuno-hématologie", "Biologie moléculaire"];
+  openModal(examId ? "Modifier l'examen" : "Ajouter un examen", `
+    <div class="field"><label>Code</label><input name="code" value="${e.code || ''}" required></div>
+    <div class="field"><label>Nom</label><input name="nom" value="${e.nom || ''}" required></div>
+    <div class="field"><label>Discipline</label><select name="discipline">${disciplines.map(d => `<option ${e.discipline === d ? "selected" : ""}>${d}</option>`).join("")}</select></div>
+    <div class="inline-fields">
+      <div class="field"><label>Matrice</label><input name="matrice" value="${e.matrice || ''}"></div>
+      <div class="field"><label>Unité</label><input name="unite" value="${e.unite || ''}"></div>
+    </div>
+    <div class="field"><label>Méthode</label><input name="methode" value="${e.methode || ''}"></div>
+    <div class="field-hint">Cet enregistrement sera créé au statut Brouillon et devra suivre le workflow de validation.</div>
+    <div class="btn-row"><button class="btn btn-primary" type="submit">${examId ? "Enregistrer" : "Créer"}</button></div>
+  `, data => {
+    if (examId) {
+      BioDB.update("exams", examId, data, { utilisateur: currentUser.nom, champLabel: "Nom", champKey: "nom", justification: "Modification via back-office (démo)" });
+    } else {
+      BioDB.create("exams", "EX", Object.assign({ synonymes: "", sousDiscipline: "", prelevement: "", automate: "", delai: "", urgence: false, dateCreation: new Date().toISOString().slice(0, 10), dateModif: new Date().toISOString().slice(0, 10) }, data), { utilisateur: currentUser.nom, justification: "Création via back-office (démo)" });
+    }
+    renderAdminAll();
+  });
+}
+
+/* ---------- Pathologies CRUD ---------- */
+function renderAdminPaths() {
+  document.getElementById("admin-paths-body").innerHTML = BioDB.list("pathologies").map(p => `
+    <tr><td>${p.nom}</td><td>${p.categorie}</td><td>${p.specialite}</td><td>${BioDB.list("pathwayExams").filter(x => x.pathologieId === p.id).length}</td><td>${badge(p.statut)}</td><td>${qbar(BioDB.qualityScore(p))}</td>
+      <td><button class="btn btn-sm btn-primary" data-open-pathedit="${p.id}">Configurer &amp; relier</button>
+          <button class="btn btn-sm" data-edit-path="${p.id}">Modifier</button>
+          <button class="btn btn-sm btn-danger" data-del-path="${p.id}">Supprimer</button></td></tr>
+  `).join("");
+  document.querySelectorAll("[data-edit-path]").forEach(b => b.addEventListener("click", () => pathForm(b.dataset.editPath)));
+  document.querySelectorAll("[data-open-pathedit]").forEach(b => b.addEventListener("click", () => PathologyUI.open(b.dataset.openPathedit)));
+  document.querySelectorAll("[data-del-path]").forEach(b => b.addEventListener("click", () => {
+    if (confirm("Supprimer cette pathologie et ses liens avec les examens ?")) { BioDB.list("pathwayExams").filter(x => x.pathologieId === b.dataset.delPath).forEach(x => BioDB.remove("pathwayExams", x.id, { utilisateur: currentUser.nom, justification: "Suppression de la pathologie (démo)" })); BioDB.remove("pathologies", b.dataset.delPath, { utilisateur: currentUser.nom, justification: "Suppression manuelle (démo)" }); renderAdminAll(); }
+  }));
+}
+document.getElementById("btn-add-path").addEventListener("click", () => pathForm(null));
+
+function pathForm(pathId) {
+  const p = pathId ? BioDB.get("pathologies", pathId) : {};
+  openModal(pathId ? "Modifier la pathologie" : "Ajouter une pathologie", `
+    <div class="field"><label>Nom</label><input name="nom" value="${p.nom || ''}" required></div>
+    <div class="inline-fields">
+      <div class="field"><label>Catégorie</label><input name="categorie" value="${p.categorie || ''}"></div>
+      <div class="field"><label>Spécialité</label><input name="specialite" value="${p.specialite || ''}"></div>
+    </div>
+    <div class="field"><label>Description</label><textarea name="description" rows="3">${p.description || ''}</textarea></div>
+    <div class="btn-row"><button class="btn btn-primary" type="submit">${pathId ? "Enregistrer" : "Créer"}</button></div>
+  `, data => {
+    if (pathId) {
+      BioDB.update("pathologies", pathId, data, { utilisateur: currentUser.nom, champLabel: "Nom", champKey: "nom", justification: "Modification via back-office (démo)" });
+    } else {
+      const np = BioDB.create("pathologies", "PATH", Object.assign({ synonymes: "", population: "Adulte", source: "", dateValidation: "" }, data), { utilisateur: currentUser.nom, justification: "Création via back-office (démo)" });
+      renderAdminAll(); PathologyUI.open(np.id); return;
+    }
+    renderAdminAll();
+  });
+}
+
+/* ---------- Costs & tariffs (read + quick tariff update) ---------- */
+function renderAdminCosts() {
+  document.getElementById("admin-costs-body").innerHTML = BioDB.list("exams").map(e => {
+    const cost = BioDB.examCost(e.id);
+    const tariff = BioDB.currentTariff(e.id);
+    return `<tr>
+      <td>${e.nom}</td>
+      <td>${cost ? money(cost.direct, cost.devise) : "—"}</td>
+      <td>${cost ? money(cost.indirect, cost.devise) : "—"}</td>
+      <td><strong>${cost ? money(cost.complet, cost.devise) : "—"}</strong>${cost && cost.nbVariantes > 1 ? ` <span class="muted">(${cost.nbVariantes} variantes)</span>` : ""}</td>
+      <td>${cost && cost.nbVariantes > 1 ? `${fmt(cost.min)} – ${fmt(cost.max)}` : "—"}</td>
+      <td>${tariff ? money(tariff.montant, tariff.devise) : "—"}</td>
+      <td>${tariff ? badge(tariff.statut) : `<span class="badge badge-A_VALIDER">Manquant</span>`}</td>
+      <td style="white-space:nowrap;"><button class="btn btn-sm btn-primary" data-costsheet="${e.id}">Fiche de coût</button> <button class="btn btn-sm" data-new-tariff="${e.id}">+ Nouveau tarif</button></td>
+    </tr>`;
+  }).join("");
+  document.querySelectorAll("[data-new-tariff]").forEach(b => b.addEventListener("click", () => tariffForm(b.dataset.newTariff)));
+  document.querySelectorAll("[data-costsheet]").forEach(b => b.addEventListener("click", () => CostSheetUI.open(b.dataset.costsheet)));
+}
+
+function tariffForm(examId) {
+  const e = BioDB.get("exams", examId);
+  openModal(`Nouveau tarif — ${e.nom}`, `
+    <p class="field-hint">Un ancien tarif n'est jamais écrasé : une nouvelle ligne versionnée est créée.</p>
+    <div class="inline-fields">
+      <div class="field"><label>Montant</label><input name="montant" type="number" step="1" required></div>
+      <div class="field"><label>Devise</label><input name="devise" value="DZD"></div>
+    </div>
+    <div class="inline-fields">
+      <div class="field"><label>Date de début</label><input name="dateDebut" type="date" required></div>
+      <div class="field"><label>Date de fin</label><input name="dateFin" type="date"></div>
+    </div>
+    <div class="field"><label>Justification</label><input name="justification" placeholder="ex : nouvelle facture fournisseur"></div>
+    <div class="btn-row"><button class="btn btn-primary" type="submit">Créer le tarif</button></div>
+  `, data => {
+    const history = BioDB.tariffHistory(examId);
+    const nextVersion = (history[history.length - 1]?.version || 0) + 1;
+    const state = BioDB._state();
+    const id = `TAR-${examId.replace('EX-', '')}-${nextVersion}`;
+    state.tariffs.push({ id, examId, montant: parseFloat(data.montant), devise: data.devise || "DZD", type: "demo", source: "", dateDebut: data.dateDebut, dateFin: data.dateFin || "", version: nextVersion, statut: "A_VALIDER" });
+    BioDB.logAudit({ utilisateur: currentUser.nom, action: "CREATION", cible: `tariffs:${id}`, ancienneValeur: "—", nouvelleValeur: `${data.montant} ${data.devise || "DZD"}`, justification: data.justification || "Nouveau tarif (démo)" });
+    localStorage.setItem("biolab_db_v1", JSON.stringify(state));
+    renderAdminAll();
+  });
+}
+
+/* ---------- Sources CRUD ---------- */
+function renderAdminSources() {
+  document.getElementById("admin-sources-body").innerHTML = BioDB.list("sources").map(s => `
+    <tr><td>${s.titre}</td><td>${s.type.replace(/_/g, " ")}</td><td>${s.annee}</td><td>${badge(s.statut)}</td>
+      <td><button class="btn btn-sm btn-danger" data-del-source="${s.id}">Supprimer</button></td></tr>
+  `).join("");
+  document.querySelectorAll("[data-del-source]").forEach(b => b.addEventListener("click", () => {
+    if (confirm("Supprimer cette source ?")) { BioDB.remove("sources", b.dataset.delSource, { utilisateur: currentUser.nom, justification: "Suppression manuelle (démo)" }); renderAdminAll(); }
+  }));
+}
+document.getElementById("btn-add-source").addEventListener("click", () => {
+  openModal("Ajouter une source", `
+    <div class="field"><label>Titre</label><input name="titre" required></div>
+    <div class="field"><label>Type</label>
+      <select name="type">
+        <option value="guideline">Guideline</option>
+        <option value="publication_scientifique">Publication scientifique</option>
+        <option value="referentiel_national">Référentiel national</option>
+        <option value="document_institutionnel">Document institutionnel</option>
+        <option value="donnees_internes">Données internes du laboratoire</option>
+        <option value="tarif_officiel">Tarif officiel</option>
+        <option value="estimation_interne">Estimation interne</option>
+      </select>
+    </div>
+    <div class="inline-fields">
+      <div class="field"><label>Organisme</label><input name="organisme"></div>
+      <div class="field"><label>Année</label><input name="annee" type="number"></div>
+    </div>
+    <div class="field"><label>URL / DOI</label><input name="url"></div>
+    <div class="btn-row"><button class="btn btn-primary" type="submit">Créer</button></div>
+  `, data => {
+    BioDB.create("sources", "SRC", Object.assign({ doi: "", dateConsultation: new Date().toISOString().slice(0, 10), commentaire: "" }, data), { utilisateur: currentUser.nom, justification: "Création via back-office (démo)" });
+    renderAdminAll();
+  });
+});
+
+/* ---------- Validation workflow ---------- */
+const NEXT_STATUT = { BROUILLON: "A_VERIFIER", A_VERIFIER: "A_VALIDER", A_VALIDER: "VALIDEE", VALIDEE: "PUBLIEE", PUBLIEE: "ARCHIVEE" };
+
+function renderValidation() {
+  const items = [
+    ...BioDB.list("exams").map(e => ({ id: e.id, nom: e.nom, type: "Examen", statut: e.statut, col: "exams" })),
+    ...BioDB.list("pathologies").map(p => ({ id: p.id, nom: p.nom, type: "Pathologie", statut: p.statut, col: "pathologies" })),
+    ...BioDB.list("sources").map(s => ({ id: s.id, nom: s.titre, type: "Source", statut: s.statut, col: "sources" })),
+    ...BioDB.list("pathwayExams").map(l => ({ id: l.id, nom: `Lien ${(BioDB.get("pathologies", l.pathologieId) || {}).nom || l.pathologieId} ↔ ${(BioDB.get("exams", l.examId) || {}).nom || l.examId} (${BioDB.PHASE_LABELS[l.phase] || l.phase})`, type: "Lien parcours", statut: l.statut || "BROUILLON", col: "pathwayExams" })),
+    ...BioDB.list("examCosts").map(c => ({ id: c.id, nom: `Fiche de coût — ${(BioDB.get("exams", c.examId) || {}).nom || c.examId} v${c.version || 1}`, type: "Fiche de coût", statut: c.statut || "BROUILLON", col: "examCosts" })),
+    ...BioDB.list("tariffs").map(t => ({ id: t.id, nom: `Tarif ${t.examId} v${t.version}`, type: "Tarif", statut: t.statut, col: "tariffs" }))
+  ].filter(x => x.statut !== "ARCHIVEE").sort((a, b) => a.statut.localeCompare(b.statut));
+
+  document.getElementById("admin-validation-body").innerHTML = items.map(x => {
+    const next = NEXT_STATUT[x.statut];
+    return `<tr>
+      <td>${x.nom}</td><td>${x.type}</td><td>${badge(x.statut)}</td>
+      <td>${next ? `<button class="btn btn-sm btn-primary" data-advance="${x.col}|${x.id}|${next}">→ ${BioDB.STATUT_LABELS[next]}</button>` : `<span class="muted">Terminal</span>`}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="4"><div class="empty-state">Rien à valider.</div></td></tr>`;
+
+  document.querySelectorAll("[data-advance]").forEach(b => b.addEventListener("click", () => {
+    const [col, id, next] = b.dataset.advance.split("|");
+    const canValidate = currentUser.role === "ADMINISTRATEUR" || currentUser.role === "EXPERT_SCIENTIFIQUE" || currentUser.role === "DATA_MANAGER";
+    if (!canValidate) { alert("Ce rôle ne dispose pas des droits de validation (démo)."); return; }
+    if (col === "tariffs") {
+      const state = BioDB._state();
+      const rec = state.tariffs.find(t => t.id === id);
+      if (rec) { const before = rec.statut; rec.statut = next; BioDB.logAudit({ utilisateur: currentUser.nom, action: "VALIDATION", cible: `tariffs:${id}`, ancienneValeur: BioDB.STATUT_LABELS[before], nouvelleValeur: BioDB.STATUT_LABELS[next], justification: "Avancement du workflow (démo)" }); localStorage.setItem("biolab_db_v1", JSON.stringify(state)); }
+    } else {
+      BioDB.setStatut(col, id, next, { utilisateur: currentUser.nom, justification: "Avancement du workflow (démo)" });
+    }
+    renderAdminAll();
+  }));
+}
+
+/* ---------- Import / Export ---------- */
+document.getElementById("import-file").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    const lines = evt.target.result.split(/\r?\n/).filter(l => l.trim());
+    const header = lines[0].split(",").map(h => h.trim());
+    const rows = lines.slice(1).map(l => {
+      const cells = l.split(",");
+      return Object.fromEntries(header.map((h, i) => [h, (cells[i] || "").trim()]));
+    });
+    const existingCodes = new Set(BioDB.list("exams").map(x => x.code));
+    const errors = rows.filter(r => !r.code || !r.nom);
+    const duplicates = rows.filter(r => existingCodes.has(r.code));
+    const valid = rows.filter(r => r.code && r.nom && !existingCodes.has(r.code));
+
+    document.getElementById("import-steps").innerHTML = `
+      <p><strong>Étape 2 — Prévisualisation :</strong> ${rows.length} ligne(s) lues.</p>
+      <p><strong>Étape 3 — Erreurs :</strong> ${errors.length} ligne(s) invalide(s) (code ou nom manquant).</p>
+      <p><strong>Étape 4 — Doublons :</strong> ${duplicates.length} code(s) déjà présent(s) dans la base.</p>
+      <p><strong>Étape 5/6 — Prêtes à importer :</strong> ${valid.length} examen(s) valide(s).</p>
+      ${valid.length ? `<div class="btn-row"><button class="btn btn-primary" id="confirm-import">Valider et importer (${valid.length})</button></div>` : ""}
+    `;
+    if (valid.length) {
+      document.getElementById("confirm-import").addEventListener("click", () => {
+        valid.forEach(r => BioDB.create("exams", "EX", {
+          code: r.code, nom: r.nom, discipline: r.discipline || "Biochimie", unite: r.unite || "",
+          synonymes: "", sousDiscipline: "", matrice: "", prelevement: "", methode: "", automate: "", delai: "", urgence: false,
+          dateCreation: new Date().toISOString().slice(0, 10), dateModif: new Date().toISOString().slice(0, 10)
+        }, { utilisateur: currentUser.nom, justification: `Import CSV (${file.name})` }));
+        alert(`${valid.length} examen(s) importé(s) en statut Brouillon.`);
+        renderAdminAll();
+      });
+    }
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById("export-exams-csv").addEventListener("click", () => {
+  const rows = BioDB.list("exams").map(e => {
+    const cost = BioDB.examCost(e.id); const tariff = BioDB.currentTariff(e.id);
+    return [e.code, e.nom, e.discipline, cost ? cost.complet : "", tariff ? tariff.montant : "", e.statut].join(",");
+  });
+  const csv = "code,nom,discipline,cout_complet,tarif,statut\n" + rows.join("\n");
+  downloadFile("bio-economics-lab_examens.csv", csv, "text/csv");
+});
+
+document.getElementById("export-report-json").addEventListener("click", () => {
+  const report = {
+    methodologie: "Rapport synthétique généré depuis BIO-ECONOMICS LAB (données DEMO).",
+    version: BioDB.APP_VERSION,
+    date: new Date().toISOString().slice(0, 10),
+    sources: BioDB.list("sources"),
+    examens: BioDB.list("exams"),
+    coûts: BioDB.list("examCosts"),
+    tarifs: BioDB.list("tariffs"),
+    pathologies: BioDB.list("pathologies"),
+    parcours: BioDB.list("pathwayExams")
+  };
+  downloadFile("bio-economics-lab_rapport.json", JSON.stringify(report, null, 2), "application/json");
+});
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ---------- Audit ---------- */
+function renderAudit() {
+  document.getElementById("admin-audit-body").innerHTML = BioDB.list("auditLog").map(a => `
+    <tr><td>${a.date}</td><td>${a.heure}</td><td>${a.utilisateur}</td><td>${a.action}</td><td>${a.cible}</td><td>${a.ancienneValeur}</td><td>${a.nouvelleValeur}</td><td>${a.justification}</td></tr>
+  `).join("");
+}
+
+/* ---------- Users ---------- */
+function renderUsers() {
+  document.getElementById("admin-users-body").innerHTML = BioDB.list("users").map(u => `
+    <tr><td>${u.nom}</td><td>${u.role.replace(/_/g, " ")}</td><td>${u.actif ? '<span class="badge badge-PUBLIEE">Actif</span>' : '<span class="badge badge-ARCHIVEE">Inactif</span>'}</td></tr>
+  `).join("");
+}
+
+/* ---------- Versions ---------- */
+function renderVersions() {
+  document.getElementById("admin-versions-body").innerHTML = BioDB.list("versions").map(v => `
+    <tr><td>${v.numero}</td><td>${v.date}</td><td>${v.commentaire}</td></tr>
+  `).join("");
+}
+
+/* ============================================================
+   FICHE DE COÛT — éditeur (saisie guidée + calcul + surcharge manuelle)
+   Dépend de : CostEngine, BioDB, money, fmt, badge, openModal,
+               currentUser, downloadFile, showView, renderAdminAll
+   ============================================================ */
+const CostSheetUI = (function () {
+  "use strict";
+  const CE = CostEngine;
+  const root = () => document.getElementById("costsheet-root");
+  const esc = s => String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const pct = x => `${fmt(Math.round(x * 1000) / 10)} %`;
+
+  let S = null; // { examId, variantes:[{label,automate,marque,fiche}], i, mode, fiche (= variante active), baseJson, dirty }
+  const snapshot = () => JSON.stringify({ v: S.variantes, m: S.mode });
+  function setFiche(f) { S.variantes[S.i].fiche = f; S.fiche = f; }
+  function select(i) { S.i = Math.max(0, Math.min(i, S.variantes.length - 1)); S.fiche = S.variantes[S.i].fiche; }
+  function restore(json) { const o = JSON.parse(json); S.variantes = o.v; S.mode = o.m; select(S.i); }
+  const vLabel = (v, i) => (v.label && v.label.trim()) || `Variante ${i + 1}`;
+
+  /* ---------- variantes (automates / marques) ---------- */
+  function tabsHtml() {
+    return S.variantes.map((v, i) => `<button type="button" class="cs-tab${i === S.i ? " active" : ""}" data-act="var-select" data-i="${i}">${esc(vLabel(v, i))}</button>`).join("") +
+      `<button type="button" class="cs-tab cs-tab-add" data-act="var-add" title="Ajouter un automate / une marque">+ Variante</button>`;
+  }
+  function varsHtml() {
+    const v = S.variantes[S.i];
+    return `<div class="card cs-vars"><h3>Automates / marques pour cet examen</h3>
+      <p class="field-hint">Un même examen peut être réalisé sur plusieurs automates ou avec plusieurs marques de réactifs. Créez une variante par configuration : chacune a sa fiche complète (prix, volume, équipement). Le coût de l'examen est la <strong>moyenne</strong> des variantes, avec le <strong>minimum</strong> et le <strong>maximum</strong>.</p>
+      <div class="cs-tabs" id="cs-tabs">${tabsHtml()}</div>
+      <div class="cs-grid" style="margin-top:12px;">
+        <div class="field"><label>Nom de la variante</label><input type="text" data-meta="label" value="${esc(v.label)}" placeholder="ex. Cobas c311 — Roche"></div>
+        <div class="field"><label>Automate</label><input type="text" data-meta="automate" value="${esc(v.automate)}" placeholder="ex. Cobas c311"></div>
+        <div class="field"><label>Marque des réactifs</label><input type="text" data-meta="marque" value="${esc(v.marque)}" placeholder="ex. Roche"></div>
+        <div class="field"><label>Moyenne entre variantes</label><select data-meta="mode"><option value="simple"${S.mode === "simple" ? " selected" : ""}>Simple</option><option value="ponderee"${S.mode === "ponderee" ? " selected" : ""}>Pondérée par le volume annuel</option></select></div>
+      </div>
+      <div class="cs-actions"><button type="button" class="btn btn-sm" data-act="var-dup">Dupliquer cette variante</button><button type="button" class="btn btn-sm btn-ghost" data-act="var-del"${S.variantes.length > 1 ? "" : " disabled"}>Supprimer cette variante</button></div></div>`;
+  }
+  function aggregate() {
+    const items = S.variantes.map((v, i) => ({ label: vLabel(v, i), res: CE.compute(v.fiche) }));
+    return { items, g: CE.agreger(items, S.mode) };
+  }
+  function multiHtml(dev) {
+    if (S.variantes.length < 2) return "";
+    const { items, g } = aggregate();
+    return `<div class="card cs-multi"><div class="eyebrow">Synthèse des ${S.variantes.length} variantes</div>
+      <dl class="detail-grid"><dt>Moyenne ${g.modeEffectif === "ponderee" ? "(pondérée)" : "(simple)"}</dt><dd><strong>${money(g.moyenne.complet, dev)}</strong></dd>
+        <dt>Minimum</dt><dd>${g.min ? `${money(g.min.complet, dev)}<br><span class="muted">${esc(g.min.label)}</span>` : "—"}</dd>
+        <dt>Maximum</dt><dd>${g.max ? `${money(g.max.complet, dev)}<br><span class="muted">${esc(g.max.label)}</span>` : "—"}</dd></dl>
+      <table class="cs-t"><tbody>${items.map(x => `<tr><td>${esc(x.label)}</td><td style="text-align:right">${x.res.complet > 0 ? fmt(x.res.complet) : "—"}</td></tr>`).join("")}</tbody></table>
+      ${g.exclus.length ? `<p class="field-hint">Exclue(s) du calcul (aucun coût saisi) : ${g.exclus.map(esc).join(", ")}.</p>` : ""}
+      ${g.avert.map(a => `<p class="field-hint" style="color:var(--gold-dark)">${esc(a)}</p>`).join("")}</div>`;
+  }
+
+  /* ---------- aide à la saisie (par rubrique) ---------- */
+  const U = { prixCoffret: "DZD", testsParCoffret: "tests" };
+  const GUIDE = {
+    reactif: {
+      titre: "Réactifs", formule: "[(V·(1+répétition) + passes CQ + passes calibration) × prix du coffret ÷ tests du coffret] ÷ (1 − perte) ÷ V",
+      ou: "Bons de commande / factures de la pharmacie ou du magasin ; notice du coffret (tests par coffret) ; registre de CQ et de calibration du poste.",
+      champs: [
+        ["prixCoffret", "Prix d'un coffret", "DZD"], ["testsParCoffret", "Tests par coffret (notice)", "tests"],
+        ["tauxRepetition", "Taux de répétition / re-passes", "%"], ["tauxPerte", "Perte (volume mort, péremption, rinçage)", "%"],
+        ["calibrationsAn", "Calibrations par an", "n"], ["replicatsCalibration", "Réplicats par calibration", "n"],
+        ["niveauxCQ", "Niveaux de CQ par série", "n"], ["frequenceCQJour", "Séries de CQ par jour", "n/j"]
+      ]
+    },
+    forfaitConso: {
+      titre: "Consommables, contrôles, calibrateurs et eau distillée",
+      formule: "Mode annuel : montant global de l'année × (part de l'examen ÷ total, facultatif) ÷ volume annuel.  Mode par examen : montant saisi tel quel.",
+      ou: "Une seule ligne, sans détail par composant : total des achats annuels (factures, comptabilité matière) de consommables, contrôles, calibrateurs et eau distillée, ou coût par test global donné par le fournisseur ou le magasin. Si ce montant sert plusieurs examens, indiquez la part de cet examen (tests de cet examen ÷ tests couverts par le montant). Les rubriques « Calibrateurs », « Contrôles qualité » et « Consommables » vides sont alors marquées « incluses » ; si vous les remplissez aussi, un avertissement de double comptage s'affiche.",
+      forfait: true
+    },
+    calibrateur: {
+      titre: "Calibrateurs", formule: "prix de l'unité × nombre d'unités par an ÷ nombre d'examens partageant l'unité (paramètre « partage ») ÷ V",
+      ou: "Factures ; fiche technique du calibrateur. « Partage » = nombre de paramètres calibrés avec la même unité (1 si dédié).",
+      champs: [["prixUnite", "Prix d'une unité", "DZD"], ["nbUnitesAn", "Unités consommées par an", "n"], ["partage", "Partagé entre … examens", "n"]]
+    },
+    cq: {
+      titre: "Contrôles qualité (internes)", formule: "prix de l'unité × nombre d'unités par an ÷ partage ÷ V",
+      ou: "Factures ; registre de CQ interne ; participation aux contrôles externes (EEQ) à saisir en « Autres coûts directs » si elle est supportée.",
+      champs: [["prixUnite", "Prix d'une unité de contrôle", "DZD"], ["nbUnitesAn", "Unités consommées par an", "n"], ["partage", "Partagé entre … examens", "n"]]
+    },
+    consommables: {
+      titre: "Consommables", formule: "Σ (prix unitaire × quantité par examen)",
+      ou: "Magasin : prix d'achat ; ramener à l'examen (ex. 1 boîte de 100 paires de gants = 0,01 boîte/examen).", lignes: true
+    },
+    prelevement: {
+      titre: "Prélèvement", formule: "Σ (prix unitaire × quantité) ÷ nombre d'examens réalisés sur le même prélèvement",
+      ou: "Tubes, aiguilles, antiseptique : factures. Le temps infirmier de prélèvement se saisit en « Personnel ».",
+      champs: [["testsParPrelevement", "Examens réalisés par prélèvement", "n"]], lignes: true
+    },
+    autresDirects: { titre: "Autres coûts directs", formule: "Σ (prix unitaire × quantité)", ou: "Transport d'échantillons, sous-traitance, contrôle externe de qualité, etc.", lignes: true },
+    personnel: {
+      titre: "Personnel", formule: "Σ (salaire employeur mensuel × 12 ÷ minutes productives par an) × minutes par examen  +  Σ (coût annuel × quote-part ÷ V)",
+      ou: "Service RH/paie : salaire brut + charges patronales par grade. Minutes par examen : chronométrage sur quelques séries (pré-analytique, passage, validation). Encadrement/secrétariat : quote-part à répartir.",
+      temps: true, quotes: true
+    },
+    maintenance: { titre: "Maintenance", formule: "coût annuel × (base ÷ total de la clé) ÷ V", ou: "Contrats de maintenance, pièces détachées (comptabilité / service technique). Clé : tests/an de l'automate, temps-machine…", alloc: true },
+    amortissement: {
+      titre: "Amortissement des équipements",
+      formule: "Annuité équivalente = (prix − résiduel ÷ (1+r)^n) ÷ facteur d'annuité(n, r) ; × quote-part de l'équipement ÷ V (r = 0 : amortissement linéaire)",
+      ou: "Inventaire des immobilisations, bon de livraison, procès-verbal de don. Un équipement mis à disposition ou donné coûte 0 en approche financière, sa valeur est comptée en approche économique.",
+      equips: true
+    },
+    energie: { titre: "Énergie", formule: "coût annuel × (base ÷ total) ÷ V", ou: "Factures d'électricité/eau du service (ou estimation par puissance × heures). Clé : nombre d'examens ou m².", alloc: true },
+    dechets: { titre: "Gestion des déchets", formule: "coût annuel × (base ÷ total) ÷ V", ou: "Contrat DASRI / hygiène hospitalière. Clé : kg de déchets ou nombre d'examens.", alloc: true },
+    informatique: { titre: "Informatique (LIS)", formule: "coût annuel × (base ÷ total) ÷ V", ou: "Licence, maintenance, réseau, impression. Clé : nombre d'examens du service.", alloc: true },
+    locaux: { titre: "Locaux", formule: "coût annuel × (base ÷ total) ÷ V", ou: "Valeur locative (à défaut, estimation interne), entretien, nettoyage. Clé : m² occupés ou temps-machine.", alloc: true },
+    autresIndirects: { titre: "Autres coûts indirects", formule: "coût annuel × (base ÷ total) ÷ V", ou: "Frais généraux de l'établissement imputés au laboratoire (administration, qualité/accréditation, formation…).", alloc: true }
+  };
+
+  const CTX_FIELDS = [
+    ["volume", "Volume annuel de l'examen (résultats rendus)", "n/an", true, "Obligatoire : dénominateur de toutes les rubriques annuelles."],
+    ["joursFonctionnement", "Jours de fonctionnement de l'automate", "j/an", false, "Sert au comptage des passes de CQ."],
+    ["joursTravail", "Jours travaillés par agent", "j/an", false, "Calcul du coût par minute du personnel."],
+    ["heuresJour", "Heures de travail par jour", "h", false, ""],
+    ["productivite", "Part du temps réellement productif", "%", false, "Hors pauses, formation, absences non remplacées."]
+  ];
+
+  /* ---------- utilitaires de chemin ---------- */
+  function setPath(obj, path, value) {
+    const k = path.split(".");
+    let o = obj;
+    for (let i = 0; i < k.length - 1; i++) o = o[k[i]];
+    o[k[k.length - 1]] = value;
+  }
+  const inp = (path, v, ph) => `<input type="text" inputmode="decimal" data-path="${path}" value="${esc(v)}" ${ph ? `placeholder="${esc(ph)}"` : ""} autocomplete="off">`;
+  const txt = (path, v, ph) => `<input type="text" data-path="${path}" value="${esc(v)}" ${ph ? `placeholder="${esc(ph)}"` : ""} autocomplete="off">`;
+  const hyp = k => (CE.DEFAULT_CTX[k] !== undefined && String(S.fiche.ctx[k]) === String(CE.DEFAULT_CTX[k])) ? ` <span class="hyp">Hypothèse à valider</span>` : "";
+
+  /* ---------- lignes ---------- */
+  function lineHtml(rub, group, i, l) {
+    const p = `rub.${rub}.${group}.${i}`;
+    const del = `<button type="button" class="btn btn-ghost btn-sm cs-del" data-act="del-line" data-rub="${rub}" data-group="${group}" data-i="${i}" title="Supprimer la ligne">×</button>`;
+    const out = `<span class="cs-lineout" data-out="L|${rub}|${group}|${i}"></span>`;
+    if (group === "lignes") return `<div class="cs-line cs-l-lignes"><div class="field"><label>Désignation</label>${txt(p + ".d", l.d)}</div><div class="field"><label>Prix unitaire (DZD)</label>${inp(p + ".pu", l.pu)}</div><div class="field"><label>Quantité / examen</label>${inp(p + ".q", l.q)}</div>${out}${del}</div>`;
+    if (group === "temps") return `<div class="cs-line cs-l-temps"><div class="field"><label>Fonction</label>${txt(p + ".d", l.d)}</div><div class="field"><label>Salaire employeur mensuel (DZD)</label>${inp(p + ".salaire", l.salaire)}</div><div class="field"><label>Minutes par examen</label>${inp(p + ".min", l.min)}</div>${out}${del}</div>`;
+    if (group === "equips") return `<div class="cs-line cs-l-equips"><div class="field"><label>Équipement</label>${txt(p + ".d", l.d)}</div>
+      <div class="field"><label>Statut</label><select data-path="${p}.statut"><option value="achete"${l.statut === "achete" ? " selected" : ""}>Acheté par l'établissement</option><option value="mis_a_disposition"${l.statut === "mis_a_disposition" ? " selected" : ""}>Mis à disposition (fournisseur)</option><option value="don"${l.statut === "don" ? " selected" : ""}>Don</option></select></div>
+      <div class="field"><label>Prix d'acquisition (DZD)</label>${inp(p + ".prix", l.prix)}</div><div class="field"><label>Valeur résiduelle (DZD)</label>${inp(p + ".residuel", l.residuel)}</div>
+      <div class="field"><label>Durée de vie (ans)</label>${inp(p + ".duree", l.duree)}</div>
+      <div class="field"><label>Tests de cet examen / an</label>${inp(p + ".base", l.base)}</div><div class="field"><label>Tests totaux de l'équipement / an</label>${inp(p + ".total", l.total)}</div>${out}${del}</div>`;
+    // alloc & quotes
+    return `<div class="cs-line cs-l-alloc"><div class="field"><label>Poste de dépense</label>${txt(p + ".d", l.d)}</div><div class="field"><label>Coût annuel (DZD)</label>${inp(p + ".coutAn", l.coutAn)}</div>
+      <div class="field"><label>Clé : part de l'examen</label>${inp(p + ".base", l.base)}</div><div class="field"><label>Clé : total</label>${inp(p + ".total", l.total)}</div>
+      <div class="field"><label>Nature de la clé</label>${txt(p + ".cle", l.cle, "ex. nombre d'examens, m²…")}</div>${out}${del}</div>`;
+  }
+  function linesBlock(rub, group, title, arr) {
+    return `<div class="cs-lines"><div class="cs-lines-h"><span>${title}</span><button type="button" class="btn btn-sm" data-act="add-line" data-rub="${rub}" data-group="${group}">+ Ajouter une ligne</button></div>
+      ${(arr || []).map((l, i) => lineHtml(rub, group, i, l)).join("") || `<p class="muted cs-empty">Aucune ligne.</p>`}</div>`;
+  }
+
+  function rubHtml(def) {
+    const g = GUIDE[def.key], r = S.fiche.rub[def.key];
+    let body = "";
+    if (g.forfait) {
+      const fi = r.in || {}, cv = r.couvre || {};
+      const cb = (k, lab) => `<label class="cs-na"><input type="checkbox" data-path="rub.forfaitConso.couvre.${k}"${cv[k] ? " checked" : ""}> ${lab}</label>`;
+      body += `<div class="cs-grid">
+        <div class="field"><label>Mode de saisie</label><select data-path="rub.forfaitConso.in.mode"><option value="annuel"${fi.mode !== "examen" ? " selected" : ""}>Montant global annuel (DZD / an)</option><option value="examen"${fi.mode === "examen" ? " selected" : ""}>Montant par examen (DZD / examen)</option></select></div>
+        <div class="field"><label>Montant global (DZD)</label>${inp("rub.forfaitConso.in.montant", fi.montant)}</div>
+        <div class="field"><label>Part de cet examen — facultatif <span class="cs-unit">(mode annuel)</span></label>${inp("rub.forfaitConso.in.base", fi.base, "tests de cet examen / an")}</div>
+        <div class="field"><label>Total couvert par ce montant — facultatif</label>${inp("rub.forfaitConso.in.total", fi.total, "tous les tests concernés / an")}</div></div>
+        <div class="cs-covers"><strong>Ce que ce montant couvre</strong>${cb("consommables", "Consommables")}${cb("cq", "Contrôles")}${cb("calibrateur", "Calibrateurs")}${cb("eau", "Eau distillée")}</div>`;
+    }
+    if (g.champs) body += `<div class="cs-grid">${g.champs.map(([k, lab, u]) => `<div class="field"><label>${lab}${u ? ` <span class="cs-unit">(${u})</span>` : ""}</label>${inp(`rub.${def.key}.in.${k}`, (r.in || {})[k])}</div>`).join("")}</div>`;
+    if (g.lignes) body += linesBlock(def.key, "lignes", "Lignes (par examen)", r.lignes);
+    if (g.temps) body += linesBlock(def.key, "temps", "Temps de travail direct par examen", r.temps) + linesBlock(def.key, "quotes", "Quotes-parts de personnel non affecté (encadrement, secrétariat…)", r.quotes);
+    if (g.equips) body += linesBlock(def.key, "equips", "Équipements", r.equips);
+    if (g.alloc) body += linesBlock(def.key, "alloc", "Postes de dépense annuels à répartir", r.alloc);
+    const orig = CE.ORIGINES.map(([v, l]) => `<option value="${v}"${r.origine === v ? " selected" : ""}>${esc(l)}</option>`).join("");
+    return `<div class="card cs-rub ${def.groupe}" id="cs-rub-${def.key}">
+      <div class="cs-rub-h"><div><span class="cs-tag">${def.groupe === "direct" ? "Direct" : "Indirect"}</span><h3>${def.label}</h3></div>
+        <div class="cs-rub-res"><span class="badge" data-out="etat|${def.key}"></span><span class="cs-final" data-out="final|${def.key}"></span></div></div>
+      <details class="cs-help"><summary>Formule et source de la donnée</summary><p><strong>Formule.</strong> ${esc(g.formule)}</p><p><strong>Où trouver la donnée.</strong> ${esc(g.ou)}</p></details>
+      ${body}
+      <div class="cs-override">
+        <div class="cs-ov-calc"><span class="muted">Valeur calculée</span><strong data-out="calc|${def.key}">—</strong></div>
+        <div class="field"><label>Valeur manuelle — écrase le calcul (DZD / examen)</label>${inp(`rub.${def.key}.manuel`, r.manuel, "laisser vide pour utiliser le calcul")}</div>
+        <div class="field"><label>Justification <span class="cs-unit">(obligatoire si valeur manuelle)</span></label>${txt(`rub.${def.key}.justif`, r.justif, "ex. tarif négocié, coût réel mesuré, donnée non disponible…")}</div>
+        <div class="field"><label>Origine de la donnée</label><select data-path="rub.${def.key}.origine">${orig}</select></div>
+        <label class="cs-na"><input type="checkbox" data-path="rub.${def.key}.na"${r.na ? " checked" : ""}> Sans objet / inclus dans une autre rubrique (compte 0)</label>
+      </div></div>`;
+  }
+
+  /* ---------- guide méthodologique ---------- */
+  function guideHtml() {
+    return `<details class="card cs-guide"><summary>Méthode et références scientifiques</summary>
+      <p><strong>Principe.</strong> Coût de revient d'un résultat rendu, par micro-costing / méthode par activités (<em>activity-based costing</em>, ABC) en approche ascendante : chaque ressource consommée est identifiée, mesurée et valorisée, puis le coût annuel de chaque rubrique est ramené à l'examen. Le coût complet est la somme des rubriques ; les coûts « tarif » et « remboursement » restent des données distinctes, jamais confondues avec le coût.</p>
+      <ul>
+        <li><strong>Charges ≠ coûts.</strong> Un tarif ou une facturation ne mesure pas le coût de production : le tarif en vigueur est affiché à part, à titre descriptif.</li>
+        <li><strong>Équipements.</strong> Le capital est annualisé (linéaire, ou annuité avec taux d'actualisation) puis réparti selon l'usage réel de l'équipement.</li>
+        <li><strong>Coûts partagés.</strong> Personnel d'encadrement, locaux, énergie, LIS : répartis selon une clé explicite (nombre d'examens, temps-machine, m²). Une clé absente est signalée et impute 100 % à l'examen.</li>
+        <li><strong>Volume.</strong> Le coût unitaire dépend du volume annuel ; la table de sensibilité montre l'effet d'un volume différent.</li>
+        <li><strong>Perspective.</strong> Établissement (hôpital). Approche financière (ce que l'établissement paie) ou économique (valorise aussi les équipements mis à disposition ou donnés).</li>
+      </ul>
+      <p class="muted">Paramètres par défaut (220 j travaillés, 8 h/j, 80 % de productivité, 300 j de fonctionnement, annuité à 3 %) : <strong>hypothèses à valider</strong> selon votre établissement.</p>
+      <p><strong>Références.</strong>
+        <a href="https://link.springer.com/article/10.1007/s41669-025-00602-1" target="_blank" rel="noopener">Turner et al., PharmacoEconomics Open, 2025</a> ·
+        <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5459275" target="_blank" rel="noopener">Mouseli et al., Electronic Physician, 2017</a> ·
+        <a href="https://www.degruyterbrill.com/document/doi/10.1515/cclm-2012-0415/html" target="_blank" rel="noopener">Barletta et al., Clin Chem Lab Med, 2013</a>.</p></details>`;
+  }
+
+  function ctxHtml() {
+    const c = S.fiche.ctx;
+    const f = CTX_FIELDS.map(([k, lab, u, req, hint]) => `<div class="field"><label>${lab} <span class="cs-unit">(${u})</span>${req ? " *" : ""}${hyp(k)}</label>${inp("ctx." + k, c[k])}${hint ? `<div class="field-hint">${hint}</div>` : ""}</div>`).join("");
+    return `<div class="card cs-ctx"><h3>Paramètres généraux</h3><div class="cs-grid">
+      <div class="field"><label>Devise</label>${txt("ctx.devise", c.devise)}</div>
+      <div class="field"><label>Année des prix</label>${inp("ctx.anneePrix", c.anneePrix)}</div>${f}
+      <div class="field"><label>Annualisation du capital${hyp("methodeCapital")}</label><select data-path="ctx.methodeCapital"><option value="annuite"${c.methodeCapital === "annuite" ? " selected" : ""}>Annuité (avec taux)</option><option value="lineaire"${c.methodeCapital === "lineaire" ? " selected" : ""}>Linéaire (sans taux)</option></select></div>
+      <div class="field"><label>Taux d'actualisation <span class="cs-unit">(%)</span>${hyp("taux")}</label>${inp("ctx.taux", c.taux)}</div>
+      <div class="field"><label>Approche${hyp("approche")}</label><select data-path="ctx.approche"><option value="financiere"${c.approche === "financiere" ? " selected" : ""}>Financière (ce que l'établissement paie)</option><option value="economique"${c.approche === "economique" ? " selected" : ""}>Économique (valorise aussi dons / mises à disposition)</option></select></div>
+    </div></div>`;
+  }
+
+  /* ---------- rendu ---------- */
+  function canEdit() { return currentUser.role !== "UTILISATEUR"; }
+
+  function render() {
+    const e = BioDB.get("exams", S.examId);
+    root().innerHTML = `
+      <div class="section-title"><div><button class="btn btn-ghost btn-sm" data-act="back">← Coûts &amp; tarifs</button>
+        <h2>Fiche de coût — ${esc(e.nom)}</h2></div></div>
+      <p class="demo-note">Les valeurs saisies ou chargées ici sont des <strong>données de démonstration</strong> : elles ne constituent ni une décision clinique ni une décision économique.</p>
+      ${guideHtml()}
+      <div id="cs-vars">${varsHtml()}</div>
+      <div class="cs-layout"><div class="cs-main">
+        ${ctxHtml()}
+        <h3 class="cs-sec">Coûts directs</h3>${CE.RUBRIQUES.filter(d => d.groupe === "direct").map(rubHtml).join("")}
+        <h3 class="cs-sec">Coûts indirects</h3>${CE.RUBRIQUES.filter(d => d.groupe === "indirect").map(rubHtml).join("")}
+        <div id="cs-sens"></div><div id="cs-hist"></div>
+      </div><aside class="cs-aside" id="cs-aside"></aside></div>`;
+    refresh();
+    renderHistory();
+  }
+
+  function renderHistory() {
+    const rec = BioDB.costRecord(S.examId);
+    const h = (rec && rec.historique) || [];
+    document.getElementById("cs-hist").innerHTML = `<div class="card"><h3>Historique des versions</h3>${rec ? `<p class="muted">Version actuelle : v${rec.version} · statut ${badge(rec.statut)} · modifiée le ${esc(rec.dateModif || "—")}</p>` : `<p class="muted">Aucune fiche enregistrée.</p>`}
+      ${h.length ? `<table class="cs-t"><thead><tr><th>Version</th><th>Date</th><th>Utilisateur</th><th>Coût complet</th></tr></thead><tbody>${h.slice().reverse().map(x => `<tr><td>v${x.version}</td><td>${esc(x.date)}</td><td>${esc(x.utilisateur)}</td><td>${money(x.complet, rec.devise)}</td></tr>`).join("")}</tbody></table>` : `<p class="muted">Pas d'ancienne version : chaque enregistrement conserve la précédente.</p>`}</div>`;
+  }
+
+  const ETAT = { calcule: ["Calculé", "calcule"], force: ["Forcé manuellement", "force"], na: ["Sans objet", "na"], inclus: ["Inclus dans la rubrique globale", "na"], vide: ["À renseigner", "vide"], bloque: ["Volume requis", "bloque"] };
+
+  function lineOutText(group, x, ctx) {
+    if (!x || !x.renseigne) return "—";
+    const dev = ctx.devise;
+    if (x.note) return `${esc(x.note)} → 0`;
+    if (group === "lignes") return money(x.valeur, dev);
+    if (group === "temps") return `${fmt(x.extra)} ${dev}/min → ${money(x.valeur, dev)}`;
+    if (group === "equips") return x.extra ? `annuité ${fmt(x.extra.annuel)} × ${pct(x.extra.part)} → ${money(x.valeur, dev)}` : "—";
+    return x.extra === null || x.extra === undefined ? "—" : `quote-part ${pct(x.extra)} → ${money(x.valeur, dev)}`;
+  }
+
+  function refresh() {
+    const res = CE.compute(S.fiche), dev = res.ctx.devise;
+    S.res = res;
+    root().querySelectorAll("[data-out]").forEach(n => {
+      const [t, a, b, c] = n.dataset.out.split("|");
+      if (t === "L") {
+        const lg = (res.rubriques[a].lignes || {})[b];
+        n.innerHTML = lineOutText(b, lg && lg[Number(c)], res.ctx);
+      } else {
+        const r = res.rubriques[a];
+        if (t === "calc") n.textContent = r.renseigne === false && (r.etat === "vide" || r.etat === "inclus") ? "—" : money(r.calcule, dev);
+        if (t === "final") n.textContent = money(r.final, dev);
+        if (t === "etat") { n.textContent = (a === "forfaitConso" && r.etat === "vide") ? "Facultatif" : ETAT[r.etat][0]; n.className = `badge badge-etat-${ETAT[r.etat][1]}`; }
+      }
+    });
+    root().querySelectorAll(".cs-rub").forEach(card => {
+      const k = card.id.replace("cs-rub-", "");
+      card.classList.toggle("is-force", res.rubriques[k].etat === "force");
+    });
+    renderAside(res);
+    renderSens();
+  }
+
+  function renderSens() {
+    const rows = CE.sensibilite(S.fiche, [0.5, 0.75, 1, 1.5, 2]);
+    document.getElementById("cs-sens").innerHTML = `<div class="card"><h3>Sensibilité au volume annuel</h3>
+      ${rows.length ? `<table class="cs-t"><thead><tr><th>Volume</th><th>Facteur</th><th>Coût direct</th><th>Coût indirect</th><th>Coût complet</th></tr></thead><tbody>${rows.map(r => `<tr${r.facteur === 1 ? ' class="cs-base"' : ""}><td>${fmt(r.volume)}</td><td>× ${r.facteur}</td><td>${fmt(r.direct)}</td><td>${fmt(r.indirect)}</td><td><strong>${fmt(r.complet)}</strong></td></tr>`).join("")}</tbody></table>
+      <p class="field-hint">Hypothèse : les rubriques forcées manuellement restent inchangées ; le temps opérateur reste proportionnel au nombre d'examens ; les coûts fixes annuels sont répartis sur le nouveau volume.</p>` : `<p class="muted">Renseignez le volume annuel pour afficher la sensibilité.</p>`}</div>`;
+  }
+
+  function renderAside(res) {
+    const dev = res.ctx.devise, t = BioDB.currentTariff(S.examId);
+    const max = Math.max(1e-9, ...CE.RUBRIQUES.map(d => res.rubriques[d.key].final));
+    const bars = CE.RUBRIQUES.map(d => {
+      const r = res.rubriques[d.key];
+      return `<a class="cs-bar-row" href="#cs-rub-${d.key}" data-act="goto" data-rub="${d.key}"><span>${d.label}</span><span class="cs-bar ${d.groupe}"><i style="width:${Math.round(100 * r.final / max)}%"></i></span><span class="cs-bar-v">${fmt(r.final)}</span></a>`;
+    }).join("");
+    const warns = res.warnings.map(w => `<li class="${w.bloquant ? "bloquant" : ""}">${esc(w.msg)}</li>`).join("");
+    const ecart = t ? t.montant - res.complet : null;
+    document.getElementById("cs-aside").innerHTML = multiHtml(dev) + `<div class="card">
+      <div class="eyebrow">Coût complet — ${esc(vLabel(S.variantes[S.i], S.i))}</div>
+      <div class="stat-num cs-total">${money(res.complet, dev)}</div>
+      <dl class="detail-grid"><dt>Coûts directs</dt><dd>${money(res.direct, dev)}</dd><dt>Coûts indirects</dt><dd>${money(res.indirect, dev)}</dd>
+        <dt>Rubriques renseignées</dt><dd>${res.completude.renseignes} / ${res.completude.total}</dd><dt>Valeurs forcées</dt><dd>${res.nbForces}</dd></dl>
+      <div class="cs-actions">
+        <button class="btn btn-primary" data-act="save"${canEdit() ? "" : " disabled"}>Enregistrer (brouillon)</button>
+        <button class="btn" data-act="export">Exporter en CSV</button>
+        <button class="btn btn-sm" data-act="example">Charger l'exemple DEMO</button>
+        <button class="btn btn-sm" data-act="empty">Nouvelle fiche vierge</button>
+        <button class="btn btn-sm btn-ghost" data-act="reset">Annuler les modifications</button>
+      </div>
+      <div class="cs-bars">${bars}</div>
+      <div class="cs-tarif"><span class="muted">Tarif en vigueur (distinct du coût)</span><strong>${t ? money(t.montant, t.devise) : "—"}</strong>
+        ${t && t.devise === dev ? `<span class="muted">Écart tarif − coût : ${ecart >= 0 ? "+" : ""}${fmt(ecart)} ${dev} <em>(descriptif)</em></span>` : ""}</div>
+      ${warns ? `<ul class="cs-warns">${warns}</ul>` : ""}
+      ${canEdit() ? "" : `<p class="field-hint">Votre rôle ne permet pas d'enregistrer (lecture seule).</p>`}
+</div>`;
+  }
+
+  /* ---------- actions ---------- */
+  function confirmLose(msg) { return !S.dirty || window.confirm(msg); }
+
+  function save() {
+    if (!canEdit()) return;
+    const all = S.variantes.flatMap((v, i) => CE.compute(v.fiche).bloquants.map(w => `${vLabel(v, i)} : ${w.msg}`));
+    if (all.length) { window.alert("Enregistrement impossible :\n- " + all.join("\n- ")); return; }
+    const res = aggregate().g.moyenne, dev = CE.compute(S.fiche).ctx.devise;
+    openModal("Enregistrer la fiche de coût", `
+      <p class="field-hint">Coût complet ${S.variantes.length > 1 ? `moyen (${S.variantes.length} variantes)` : "calculé"} : <strong>${money(res.complet, dev)}</strong>. La fiche est enregistrée en <strong>brouillon</strong> ; la version précédente est conservée.</p>
+      <div class="field"><label>Justification de la modification *</label><textarea name="justification" required rows="3" placeholder="ex. mise à jour des prix 2026, nouveau contrat de maintenance…"></textarea></div>
+      <button class="btn btn-primary" type="submit">Enregistrer</button>`, data => {
+      BioDB.saveCostSheet(S.examId, { variantes: S.variantes, mode: S.mode }, { utilisateur: currentUser.nom, justification: data.justification });
+      S.baseJson = snapshot(); S.dirty = false;
+      renderHistory(); renderAdminAll();
+    });
+  }
+
+  function exportCsv() {
+    const e = BioDB.get("exams", S.examId), { items, g } = aggregate();
+    const q = v => `"${String(v === null || v === undefined ? "" : v).replace(/"/g, '""')}"`;
+    const rows = [["Examen", e.nom], [],
+      ["Synthèse", "Variantes retenues", "Moyenne", "Minimum", "Variante min", "Maximum", "Variante max"],
+      ["Coût complet", g.n, g.moyenne.complet, g.min ? g.min.complet : "", g.min ? g.min.label : "", g.max ? g.max.complet : "", g.max ? g.max.label : ""],
+      ["Mode de moyenne", g.modeEffectif]];
+    S.variantes.forEach((v, i) => {
+      const res = items[i].res, c = res.ctx;
+      rows.push([], ["Variante", vLabel(v, i)], ["Automate", v.automate], ["Marque", v.marque], ["Devise", c.devise], ["Année des prix", c.anneePrix], ["Volume annuel", c.volume], ["Approche", c.approche], ["Capital", c.methodeCapital + (c.methodeCapital === "annuite" ? ` (${c.taux} %)` : "")],
+        ["Rubrique", "Groupe", "Valeur calculée", "Valeur retenue", "État", "Origine", "Justification"]);
+      CE.RUBRIQUES.forEach(d => { const r = res.rubriques[d.key]; rows.push([d.label, d.groupe, r.calcule, r.final, ETAT[r.etat][0], r.origine, r.justif]); });
+      rows.push(["Coût direct", "", "", res.direct], ["Coût indirect", "", "", res.indirect], ["Coût complet", "", "", res.complet]);
+    });
+    rows.push([], ["DEMO — NOT FOR CLINICAL OR ECONOMIC DECISION"]);
+    downloadFile(`fiche-cout_${e.code}.csv`, "\ufeff" + rows.map(r => r.map(q).join(";")).join("\r\n"), "text/csv;charset=utf-8");
+  }
+
+  function onClick(ev) {
+    const b = ev.target.closest("[data-act]");
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === "goto") { ev.preventDefault(); const t = document.getElementById("cs-rub-" + b.dataset.rub); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (act === "add-line") { S.fiche.rub[b.dataset.rub][b.dataset.group].push(CE.blankLine(b.dataset.group === "quotes" ? "alloc" : b.dataset.group)); S.dirty = true; keepScroll(render); return; }
+    if (act === "del-line") { S.fiche.rub[b.dataset.rub][b.dataset.group].splice(Number(b.dataset.i), 1); S.dirty = true; keepScroll(render); return; }
+    if (act === "var-select") { select(Number(b.dataset.i)); keepScroll(render); return; }
+    if (act === "var-add") { const f = CE.emptyFiche(S.fiche.ctx.devise); Object.assign(f.ctx, clone(S.fiche.ctx), { volume: "" }); S.variantes.push({ label: "", automate: "", marque: "", fiche: f }); S.dirty = true; select(S.variantes.length - 1); keepScroll(render); return; }
+    if (act === "var-dup") { const v = clone(S.variantes[S.i]); v.label = (vLabel(S.variantes[S.i], S.i) + " (copie)"); S.variantes.splice(S.i + 1, 0, v); S.dirty = true; select(S.i + 1); keepScroll(render); return; }
+    if (act === "var-del") { if (S.variantes.length > 1 && window.confirm("Supprimer cette variante ?")) { S.variantes.splice(S.i, 1); S.dirty = true; select(Math.max(0, S.i - 1)); keepScroll(render); } return; }
+    if (act === "save") return save();
+    if (act === "export") return exportCsv();
+    if (act === "back") { if (confirmLose("Des modifications non enregistrées seront perdues. Quitter ?")) { S = null; showView("admin-costs"); } return; }
+    if (act === "example") { if (confirmLose("Remplacer la fiche de la variante en cours par l'exemple DEMO ?")) { setFiche(CE.exampleFiche()); S.dirty = true; keepScroll(render); } return; }
+    if (act === "empty") { if (confirmLose("Remplacer la fiche de la variante en cours par une fiche vierge ?")) { setFiche(CE.emptyFiche(S.fiche.ctx.devise)); S.dirty = true; keepScroll(render); } return; }
+    if (act === "reset") { if (confirmLose("Annuler toutes les modifications non enregistrées ?")) { restore(S.baseJson); S.dirty = false; keepScroll(render); } return; }
+  }
+  function keepScroll(fn) { const y = window.scrollY; fn(); window.scrollTo(0, y); }
+
+  function onInput(ev) {
+    const t = ev.target, p = t.dataset && t.dataset.path;
+    if (t.dataset && t.dataset.meta) {
+      if (t.dataset.meta === "mode") S.mode = t.value; else S.variantes[S.i][t.dataset.meta] = t.value;
+      S.dirty = true;
+      document.getElementById("cs-tabs").innerHTML = tabsHtml();
+      refresh();
+      return;
+    }
+    if (!p) return;
+    setPath(S.fiche, p, t.type === "checkbox" ? t.checked : t.value);
+    S.dirty = true;
+    refresh();
+  }
+
+  let bound = false;
+  function open(examId) {
+    const rec = BioDB.costRecord(examId);
+    let variantes;
+    if (rec && rec.variantes && rec.variantes.length) variantes = clone(rec.variantes);
+    else if (rec && rec.fiche) variantes = [{ label: "Standard", automate: "", marque: "", fiche: clone(rec.fiche) }];
+    else if (rec) variantes = [{ label: "Standard", automate: "", marque: "", fiche: CE.fromLegacy(rec) }];
+    else variantes = [{ label: "Standard", automate: "", marque: "", fiche: CE.emptyFiche("DZD") }];
+    variantes.forEach(v => CE.normalize(v.fiche));
+    S = { examId, variantes, i: 0, mode: (rec && rec.modeMoyenne) || "simple", fiche: variantes[0].fiche, dirty: false, res: null };
+    S.baseJson = snapshot();
+    if (!bound) {
+      const r = root();
+      r.addEventListener("click", onClick);
+      r.addEventListener("input", onInput);
+      bound = true;
+    }
+    showView("admin-costsheet");
+    document.querySelectorAll(".nav-link[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === "admin-costs"));
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  return { open };
+})();
+
+/* ============================================================
+   ÉDITEUR DE PATHOLOGIE — configuration + liens avec les examens (parcours)
+   Dépend de : BioDB, money, fmt, badge, qbar, openModal, currentUser, showView, renderAdminAll
+   ============================================================ */
+const PathologyUI = (function () {
+  "use strict";
+  const root = () => document.getElementById("pathology-root");
+  const esc = s => String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const NIVEAUX = ["Fort", "Modéré", "Faible", "Avis d'experts"];
+  const FREQ = ["Ponctuelle", "1x à l'inclusion", "Tous les mois", "Tous les 3 mois", "Tous les 6 mois", "1x / an", "2x / an", "1 à 2x / an"];
+  let cur = null;
+  const who = () => ({ utilisateur: currentUser.nom });
+  const canEdit = () => currentUser.role !== "UTILISATEUR";
+  const opt = (v, label, sel) => `<option value="${esc(v)}"${sel ? " selected" : ""}>${esc(label)}</option>`;
+
+  function open(pathId) {
+    cur = pathId;
+    showView("admin-pathology");
+    document.querySelectorAll(".nav-link[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === "admin-pathologies"));
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function render() {
+    const p = BioDB.get("pathologies", cur);
+    if (!p) { showView("admin-pathologies"); return; }
+    const order = BioDB.PHASES;
+    const links = BioDB.list("pathwayExams").filter(x => x.pathologieId === cur)
+      .sort((a, b) => order.indexOf(a.phase) - order.indexOf(b.phase));
+    let total = 0, sansCout = 0;
+    const rows = links.map(l => {
+      const e = BioDB.get("exams", l.examId), c = BioDB.examCost(l.examId), f = BioDB.occurrencesAn(l);
+      const auto = !(l.occurrencesAn !== undefined && l.occurrencesAn !== "" && l.occurrencesAn !== null);
+      if (c) total += c.complet * f; else sansCout++;
+      return `<tr>
+        <td>${esc(BioDB.PHASE_LABELS[l.phase] || l.phase)}</td>
+        <td><strong>${esc(e ? e.nom : l.examId)}</strong></td>
+        <td>${esc(l.indication)}${l.niveauRecommandation ? `<br><span class="muted">Reco : ${esc(l.niveauRecommandation)}</span>` : ""}</td>
+        <td>${esc(l.frequence)}</td>
+        <td>${fmt(f)}${auto ? ' <span class="muted" title="Interprété depuis le texte de fréquence">(auto)</span>' : ""}</td>
+        <td>${c ? money(c.complet, c.devise) : '<span class="badge badge-A_VALIDER">Sans coût</span>'}</td>
+        <td>${c ? money(c.complet * f, c.devise) : "—"}</td>
+        <td>${badge(l.statut || "BROUILLON")}</td>
+        <td style="white-space:nowrap;">${canEdit() ? `<button class="btn btn-sm" data-act="edit-link" data-id="${l.id}">Modifier</button> <button class="btn btn-sm btn-danger" data-act="del-link" data-id="${l.id}">Retirer</button>` : ""}</td>
+      </tr>`;
+    }).join("");
+    const sources = BioDB.list("sources");
+    root().innerHTML = `
+      <div class="section-title"><div><button class="btn btn-ghost btn-sm" data-act="back">← Pathologies</button>
+        <h2>Pathologie — ${esc(p.nom)}</h2></div><div>${badge(p.statut)}</div></div>
+      <form class="card" id="path-meta"><h3>Fiche de la pathologie</h3>
+        <div class="cs-grid">
+          <div class="field"><label>Nom *</label><input name="nom" required value="${esc(p.nom)}"></div>
+          <div class="field"><label>Synonymes / sigle</label><input name="synonymes" value="${esc(p.synonymes)}"></div>
+          <div class="field"><label>Catégorie</label><input name="categorie" value="${esc(p.categorie)}"></div>
+          <div class="field"><label>Spécialité</label><input name="specialite" value="${esc(p.specialite)}"></div>
+          <div class="field"><label>Population</label><input name="population" value="${esc(p.population)}"></div>
+          <div class="field"><label>Source</label><select name="source">${opt("", "— aucune —", !p.source)}${sources.map(s => opt(s.id, `${s.titre} (${s.annee || "—"})`, s.id === p.source)).join("")}</select></div>
+        </div>
+        <div class="field"><label>Description</label><textarea name="description" rows="3">${esc(p.description)}</textarea></div>
+        ${canEdit() ? `<button class="btn btn-primary" type="submit">Enregistrer la pathologie</button>` : `<p class="field-hint">Lecture seule pour ce rôle.</p>`}
+      </form>
+      <div class="card" style="margin-top:16px;">
+        <div class="section-title" style="border:0;margin:0 0 8px;padding:0;"><h3>Examens du parcours (${links.length})</h3>
+          ${canEdit() ? `<button class="btn btn-primary btn-sm" data-act="add-link">+ Relier un examen</button>` : ""}</div>
+        <p class="field-hint">Chaque lien associe un examen à une phase du parcours (diagnostic, bilan initial, surveillance…) avec sa fréquence. Un même examen peut apparaître dans plusieurs phases. Les nouveaux liens sont créés en brouillon et passent par le workflow de validation.</p>
+        ${links.length ? `<div class="table-wrap"><table class="cs-t"><thead><tr><th>Phase</th><th>Examen</th><th>Indication</th><th>Fréquence</th><th>Fois / an</th><th>Coût unitaire</th><th>Coût annuel / patient</th><th>Statut</th><th></th></tr></thead><tbody>${rows}</tbody>
+          <tfoot><tr><td colspan="6"><strong>Coût annuel estimé par patient (tous les liens)</strong></td><td colspan="3"><strong>${money(total, "DZD")}</strong>${sansCout ? ` <span class="muted">— ${sansCout} examen(s) sans coût non comptés</span>` : ""}</td></tr></tfoot></table></div>`
+          : `<p class="muted">Aucun examen relié. Utilisez « Relier un examen » pour construire le parcours.</p>`}
+      </div>`;
+  }
+
+  function linkForm(id) {
+    const l = id ? BioDB.get("pathwayExams", id) : {};
+    const exams = BioDB.list("exams"), sources = BioDB.list("sources");
+    openModal(id ? "Modifier le lien examen ↔ pathologie" : "Relier un examen à la pathologie", `
+      <div class="field"><label>Examen *</label><select name="examId" required>${opt("", "— choisir —", !l.examId)}${exams.map(e => opt(e.id, `${e.nom} (${e.code})`, e.id === l.examId)).join("")}</select></div>
+      <div class="inline-fields">
+        <div class="field"><label>Phase du parcours *</label><select name="phase" required>${BioDB.PHASES.map(ph => opt(ph, BioDB.PHASE_LABELS[ph], ph === (l.phase || "DIAGNOSTIC"))).join("")}</select></div>
+        <div class="field"><label>Niveau de recommandation</label><input name="niveauRecommandation" list="dl-niv" value="${esc(l.niveauRecommandation)}"><datalist id="dl-niv">${NIVEAUX.map(n => `<option value="${esc(n)}">`).join("")}</datalist></div>
+      </div>
+      <div class="field"><label>Indication</label><input name="indication" value="${esc(l.indication)}" placeholder="ex. Suivi de l'équilibre glycémique"></div>
+      <div class="inline-fields">
+        <div class="field"><label>Fréquence (texte)</label><input name="frequence" list="dl-freq" value="${esc(l.frequence)}" placeholder="ex. Tous les 3 mois"><datalist id="dl-freq">${FREQ.map(n => `<option value="${esc(n)}">`).join("")}</datalist></div>
+        <div class="field"><label>Fois par an (calcul)</label><input name="occurrencesAn" type="number" step="any" min="0" value="${l.occurrencesAn === undefined ? "" : esc(l.occurrencesAn)}" placeholder="auto"></div>
+      </div>
+      <p class="field-hint">« Fois par an » : laissez vide pour que le logiciel interprète le texte (ex. « Tous les 3 mois » → 4). Renseignez-le pour imposer une valeur (ex. 0,5 pour un examen tous les 2 ans).</p>
+      <div class="inline-fields">
+        <div class="field"><label>Population</label><input name="population" value="${esc(l.population || "Adulte")}"></div>
+        <div class="field"><label>Source</label><select name="source">${opt("", "— aucune —", !l.source)}${sources.map(s => opt(s.id, s.titre, s.id === l.source)).join("")}</select></div>
+      </div>
+      <div class="field"><label>Commentaire</label><input name="commentaire" value="${esc(l.commentaire)}"></div>
+      <div class="btn-row"><button class="btn btn-primary" type="submit">${id ? "Enregistrer" : "Relier"}</button></div>`, data => {
+      if (data.occurrencesAn === "" || data.occurrencesAn === undefined) delete data.occurrencesAn; else data.occurrencesAn = Number(data.occurrencesAn);
+      if (id) {
+        const patch = Object.assign({ occurrencesAn: undefined }, data);
+        BioDB.update("pathwayExams", id, patch, Object.assign(who(), { champLabel: "Examen", champKey: "examId", justification: "Modification du parcours (back-office)" }));
+        if (patch.occurrencesAn === undefined) delete BioDB.get("pathwayExams", id).occurrencesAn;
+      } else {
+        BioDB.create("pathwayExams", "PW", Object.assign({ pathologieId: cur }, data), Object.assign(who(), { justification: "Lien examen ↔ pathologie créé (back-office)" }));
+      }
+      renderAdminAll(); render();
+    });
+  }
+
+  let bound = false;
+  function bind() {
+    if (bound) return; bound = true;
+    root().addEventListener("click", ev => {
+      const b = ev.target.closest("[data-act]"); if (!b) return;
+      const a = b.dataset.act;
+      if (a === "back") showView("admin-pathologies");
+      else if (a === "add-link") linkForm(null);
+      else if (a === "edit-link") linkForm(b.dataset.id);
+      else if (a === "del-link") {
+        if (confirm("Retirer cet examen du parcours ?")) {
+          BioDB.remove("pathwayExams", b.dataset.id, Object.assign(who(), { justification: "Lien retiré du parcours (back-office)" }));
+          renderAdminAll(); render();
+        }
+      }
+    });
+    root().addEventListener("submit", ev => {
+      if (ev.target.id !== "path-meta") return;
+      ev.preventDefault();
+      const data = Object.fromEntries(new FormData(ev.target).entries());
+      BioDB.update("pathologies", cur, data, Object.assign(who(), { champLabel: "Nom", champKey: "nom", justification: "Modification via back-office (démo)" }));
+      renderAdminAll(); render();
+    });
+  }
+
+  return { open: id => { bind(); open(id); } };
+})();
+
+/* ============================================================
+   SAUVEGARDE / OUVERTURE D'UN FICHIER DE DONNÉES (.json)
+   Dépend de : BioDB, openModal, currentUser, downloadFile, renderAdminAll,
+               initUserSpace, showView
+   ============================================================ */
+const FileIO = (function () {
+  "use strict";
+  const esc = s => String(s === null || s === undefined ? "" : s)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const LABELS = { sources: "Sources", exams: "Examens", examCosts: "Fiches de coût", tariffs: "Tarifs", pathologies: "Pathologies", pathwayExams: "Liens parcours", users: "Utilisateurs", auditLog: "Journal d'audit", versions: "Versions" };
+  const canOpen = () => currentUser.role === "ADMINISTRATEUR" || currentUser.role === "DATA_MANAGER";
+  const pad = n => String(n).padStart(2, "0");
+  const fmtDate = iso => { try { return new Date(iso).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" }); } catch (e) { return iso; } };
+
+  function updateStatus() {
+    const st = BioDB.fileStatus();
+    const html = st.dirty
+      ? `<span class="fs-dirty">● Modifications non enregistrées dans un fichier</span>`
+      : `<span class="fs-ok">✓ ${st.lastFileSave ? `Enregistré le ${esc(fmtDate(st.lastFileSave))}` : "Aucune modification"}</span>`;
+    document.querySelectorAll(".js-file-status").forEach(n => { n.innerHTML = html; });
+    document.querySelectorAll(".js-file-name").forEach(n => { n.textContent = st.lastFileName || "—"; });
+    document.querySelectorAll(".js-undo-import").forEach(n => { n.disabled = !st.hasBackup; });
+    return st;
+  }
+
+  function saveFile() {
+    const d = new Date();
+    const name = `bio-economics-lab_${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}h${pad(d.getMinutes())}.json`;
+    const payload = BioDB.exportDb({ utilisateur: currentUser.nom });
+    downloadFile(name, JSON.stringify(payload, null, 2), "application/json");
+    BioDB.markFileSaved(name);
+    updateStatus();
+  }
+
+  function refreshAll() {
+    const active = document.querySelector(".view.active");
+    const inAdmin = active && active.id.indexOf("view-admin") === 0;
+    initUserSpace();
+    renderAdminAll();
+    showView(inAdmin ? "admin-import" : "dashboard");
+    updateStatus();
+  }
+
+  function onFileChosen(file) {
+    if (!file) return;
+    if (!canOpen()) { alert("Ouvrir un fichier remplace toute la base : réservé aux rôles Administrateur et Data manager."); return; }
+    const reader = new FileReader();
+    reader.onerror = () => alert("Lecture du fichier impossible.");
+    reader.onload = ev => {
+      const r = BioDB.parseDbFile(String(ev.target.result));
+      if (!r.ok) { alert("Fichier refusé :\n" + r.error); return; }
+      const rows = Object.keys(LABELS).map(k => `<tr><td>${LABELS[k]}</td><td style="text-align:right">${r.summary.actuel[k]}</td><td style="text-align:right"><strong>${r.summary.fichier[k]}</strong></td></tr>`).join("");
+      openModal("Ouvrir un fichier de données", `
+        <p><strong>${esc(file.name)}</strong><br><span class="muted">${r.meta.exportedAt ? `Enregistré le ${esc(fmtDate(r.meta.exportedAt))}` : "Date d'enregistrement inconnue"}${r.meta.exportedBy ? ` par ${esc(r.meta.exportedBy)}` : ""}${r.meta.appVersion ? ` · version ${esc(r.meta.appVersion)}` : ""}</span></p>
+        <table class="cs-t"><thead><tr><th>Données</th><th style="text-align:right">Actuelles</th><th style="text-align:right">Fichier</th></tr></thead><tbody>${rows}</tbody></table>
+        ${r.warnings.length ? `<ul class="cs-warns">${r.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul>` : ""}
+        <p class="field-hint"><strong>Toutes les données actuelles seront remplacées</strong> par celles du fichier. Une copie de l'état actuel est conservée dans ce navigateur : le bouton « Annuler la dernière ouverture » permet de la restaurer. Pensez à enregistrer d'abord un fichier si l'état actuel est important.</p>
+        <div class="btn-row"><button class="btn btn-primary" type="submit">Remplacer par ce fichier</button></div>`, () => {
+        BioDB.applyImport(r.payload, { utilisateur: currentUser.nom, fichier: file.name });
+        refreshAll();
+      });
+    };
+    reader.readAsText(file);
+  }
+
+  function undoImport() {
+    if (!canOpen()) { alert("Réservé aux rôles Administrateur et Data manager."); return; }
+    if (!confirm("Restaurer l'état précédant la dernière ouverture de fichier ?")) return;
+    const r = BioDB.restoreBackup({ utilisateur: currentUser.nom });
+    if (!r) { alert("Aucune sauvegarde à restaurer."); return; }
+    refreshAll();
+  }
+
+  function init() {
+    const input = document.getElementById("open-db-file");
+    document.querySelectorAll(".js-save-file").forEach(b => b.addEventListener("click", saveFile));
+    document.querySelectorAll(".js-open-file").forEach(b => b.addEventListener("click", () => { input.value = ""; input.click(); }));
+    document.querySelectorAll(".js-undo-import").forEach(b => b.addEventListener("click", undoImport));
+    input.addEventListener("change", () => onFileChosen(input.files[0]));
+    window.addEventListener("beforeunload", ev => { if (BioDB.fileStatus().dirty) { ev.preventDefault(); ev.returnValue = ""; } });
+    setInterval(updateStatus, 1500);
+    updateStatus();
+  }
+
+  return { init, updateStatus, saveFile };
+})();
+
+/* ---------- Render all ---------- */
+function renderAdminAll() {
+  renderDashboardAdmin();
+  renderAdminExams();
+  renderAdminPaths();
+  renderAdminCosts();
+  renderAdminSources();
+  renderValidation();
+  renderAudit();
+  renderUsers();
+  renderVersions();
+}
+
+function initAdminSpace() {
+  initRoleSelect();
+  renderAdminAll();
+  FileIO.init();
+}
+
+
+/* ---------- Amorçage ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  initUserSpace();
+  initAdminSpace();
+  document.getElementById("version-tag").textContent = `v${BioDB.APP_VERSION}`;
+  switchSpace("user");
+});
+</script>
+</body>
+</html>

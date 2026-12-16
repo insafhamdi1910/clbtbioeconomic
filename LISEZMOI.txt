@@ -1,0 +1,5 @@
+BIO-ECONOMICS LAB — dossier prêt pour Vercel
+1) Installer Node.js puis, dans ce dossier :  npx vercel --prod
+2) Se connecter (compte Vercel), accepter les choix par défaut (pas de build, pas de framework).
+Le site est un fichier unique (index.html). Les données restent dans le navigateur de chaque utilisateur.
+vercel.json : empêche l'indexation par les moteurs de recherche (données de démonstration).
